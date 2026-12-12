@@ -2239,6 +2239,17 @@ async function addNewsArticle(strapi, slug) {
   return true;
 }
 
+/** A news article as a draft only (an editor reads it in the preview and publishes it). */
+async function addDraftArticle(strapi, slug) {
+  const ARTICLE = 'api::article.article';
+  const article = require('./seed/news').find((a) => a.slug === slug);
+  if (article && !(await strapi.documents(ARTICLE).findFirst({ locale: 'en', status: 'draft', filters: { slug }, fields: ['id'] }))) {
+    await strapi.documents(ARTICLE).create({ locale: 'en', data: article });
+    strapi.log.info(`[setup] News article ${slug} created as a draft`);
+  }
+  return true;
+}
+
 /** The Craft CMS 1.1 news article (its own update: 2026-11-craft-1-1 may have run before the article existed). */
 async function addCraft11News(strapi) {
   const ARTICLE = 'api::article.article';
@@ -2655,6 +2666,7 @@ const UPDATES = [
   { id: '2026-12-go-live-check-publish', run: goLiveCheckPublish },
   { id: '2026-12-go-live-check-diagnose', run: goLiveCheckDiagnose },
   // The three above read the page without its blocks (populate not under `blocks`) and changed nothing.
+  { id: '2026-12-website-speed-article', run: (strapi) => addDraftArticle(strapi, 'website-speed') },
   { id: '2026-12-go-live-check-cards', run: (strapi) => goLiveCheckCards(strapi, { Technical: [TECHNICAL_V1, TECHNICAL_V2], SEO: SEO_V1 }) },
 ];
 

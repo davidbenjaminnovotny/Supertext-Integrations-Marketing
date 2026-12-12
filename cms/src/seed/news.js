@@ -15,7 +15,20 @@ const article = (slug, date, category, systems, title, excerpt, body, seo) => ({
   seo: { metaTitle: seo?.title || `${title} | Supertext`, metaDescription: seo?.description || excerpt },
 });
 
+// Longer bodies with code examples live in news-bodies/<slug>.md (no escaping of backticks).
+const bodyFile = (slug) => require('fs').readFileSync(require('path').join(__dirname, 'news-bodies', `${slug}.md`), 'utf8');
+
 module.exports = [
+  article(
+    'website-speed',
+    '2026-12-14T07:00:00.000Z',
+    'website',
+    [],
+    'How we made this website twice as fast',
+    'On a phone, the main content of integrations.supertext.com now appears in about 0.4 seconds instead of 0.8. Brotli, AVIF, an inlined stylesheet and a lighter integration grid: every measure, the options we threw away, and the measurements.',
+    bodyFile('website-speed'),
+    { title: 'How we made integrations.supertext.com twice as fast | Supertext', description: 'Brotli instead of gzip, AVIF images, the stylesheet inlined once, a lighter integration grid: what we changed on integrations.supertext.com, what we tried and dropped, and the measurements.' },
+  ),
   article(
     'webflow-kentico-drupal',
     '2026-12-11T22:00:00.000Z',

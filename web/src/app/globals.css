@@ -720,6 +720,12 @@ a.announcement-inner:hover .announcement-cta { text-decoration: underline; text-
 .integration-grid:not([data-category='all']) .integration-group { margin-top: 0; }
 
 /* Notes in articles (Markdown "> …") */
+.prose .table-scroll { overflow-x: auto; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+.prose th, .prose td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--green-grey); vertical-align: top; }
+.prose th { color: var(--dark-green); font-weight: 600; background: var(--grey); }
+.prose td { color: var(--grey-three); }
+.prose img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-tile); border: 1px solid var(--green-grey); }
 .prose blockquote { margin: 0; padding: 14px 18px; border-left: 3px solid var(--mint); background: var(--grey); border-radius: 0 var(--radius-tile) var(--radius-tile) 0; }
 .prose blockquote p { color: var(--dark-green); }
 
