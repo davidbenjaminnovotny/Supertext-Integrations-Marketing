@@ -5,8 +5,10 @@ import { normalize } from '@/lib/normalize';
 import GridFilter from './GridFilter';
 
 /** The words a card is found by: name, texts, technology, category and the hidden search words. */
-const searchText = (i, t) =>
-  normalize([i.system, i.summary, i.integrationType, i.technology, t[`category_${i.category}`], i.searchTerms].filter(Boolean).join(' '));
+// The words a card is found by beyond its visible text (system, summary, category): GridFilter adds the
+// card's own text when searching. Request pills only show the system's name, so they carry the rest.
+const searchText = (i) => normalize([i.integrationType, i.technology, i.searchTerms].filter(Boolean).join(' '));
+const pillSearchText = (i, t) => normalize([i.summary, i.integrationType, i.technology, t[`category_${i.category}`], i.searchTerms].filter(Boolean).join(' '));
 
 const SDK_SEARCH = 'sdk api developer typescript javascript php python .net c# java kotlin npm build your own integration';
 
@@ -18,7 +20,7 @@ function RequestPills({ items, locale, t }) {
     <div className="request-pills">
       <span className="request-label">{t.requestGroupTitle}</span>
       {items.map((i) => (
-        <Link key={i.slug} href={integrationHref(i, locale)} className="chip request" data-search={searchText(i, t)}>
+        <Link key={i.slug} href={integrationHref(i, locale)} className="chip request" data-search={pillSearchText(i, t)}>
           <span aria-hidden="true">+</span> {i.system}
         </Link>
       ))}
@@ -28,7 +30,7 @@ function RequestPills({ items, locale, t }) {
 
 function SdkCard({ locale, t }) {
   return (
-    <Link href={`/${locale}/sdk`} className="tile integration sdk-card" data-search={normalize(`${SDK_SEARCH} ${t.sdkCardTitle} ${t.sdkCardText}`)} data-sdk="">
+    <Link href={`/${locale}/sdk`} className="tile integration sdk-card" data-search={SDK_SEARCH} data-sdk="">
       <div className="shot sdk-shot" aria-hidden="true">
         <code>
           <span>import</span> {'{ SupertextClient }'} <span>from</span> &apos;supertext-sdk&apos;{'\n\n'}

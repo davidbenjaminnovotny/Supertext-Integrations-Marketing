@@ -63,7 +63,7 @@ Not translated yet? Visitors see the English version of that page or integration
 
 ## SDK page
 
-**Search words.** The search above the integration grid finds an integration by its name, summary, type of integration, technology and category, and by the words in its field **searchTerms** (comma-separated, all languages in one field, not shown on the site), e.g. *WooCommerce* for WordPress or *Onlineshop, boutique, negozio* for the shops. Add the names people might type: products built on the system, other names, generic words. A search without a result offers *Request it* with the typed system filled in.
+**Search words.** The search above the integration grid finds an integration by everything on its card (name, summary, versions, category) and by its type of integration and technology, and by the words in its field **searchTerms** (comma-separated, all languages in one field, not shown on the site), e.g. *WooCommerce* for WordPress or *Onlineshop, boutique, negozio* for the shops. Add the names people might type: products built on the system, other names, generic words. A search without a result offers *Request it* with the typed system filled in.
 
 The Supertext SDKs have a permanent place on the site: the page **sdk** (`/sdk`, built from blocks like any page), the **SDK** item in the main menu, the section *Your system isn’t listed?* on the start page, a link in the footer and a *Build your own integration* card at the end of every integration grid. The card's texts are part of the website (all four languages); everything else is edited in the CMS.
 

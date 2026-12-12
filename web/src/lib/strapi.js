@@ -13,6 +13,16 @@ export function mediaUrl(media) {
   return url.startsWith('http') ? url : `${PUBLIC_URL}${url}`;
 }
 
+/**
+ * A CMS upload as a short path on this site (/cms/…, passed through to the CMS's /uploads/ by a rewrite in
+ * next.config.mjs), for images in long lists: the image addresses next/image writes into the page (one per
+ * size) get about 50 characters shorter each. Anything else is returned unchanged.
+ */
+export function shortUploadPath(src) {
+  const prefix = `${PUBLIC_URL}/uploads/`;
+  return typeof src === 'string' && src.startsWith(prefix) ? `/cms/${src.slice(prefix.length)}` : src;
+}
+
 /** What the client components need of an image: url, size and alt text. */
 export function imageProps(media) {
   const src = mediaUrl(media);

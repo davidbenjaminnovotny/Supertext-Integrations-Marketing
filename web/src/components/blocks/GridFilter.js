@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { normalize } from '@/lib/normalize';
 
 const termsOf = (query) => normalize(query).split(/[\s,]+/).filter(Boolean);
+// What an item is found by: its visible text plus the extra words in data-search (worked out once per item).
+const haystack = (item) => (item._search ??= normalize(`${item.textContent} ${item.dataset.search}`));
 
 /**
  * The search field and category buttons of the integration grid. The cards are rendered on the
- * server; this only shows and hides them (each carries its words in data-search), so the browser
+ * server; this only shows and hides them (by their text plus the extra words in data-search), so the browser
  * has little JavaScript to run. Category and search go into the address (?category=, ?q=).
  */
 export default function GridFilter({ gridId, options, initial, fixed, search, filters, labels, requestHref }) {
@@ -29,7 +31,7 @@ export default function GridFilter({ gridId, options, initial, fixed, search, fi
     for (const group of grid.querySelectorAll('[data-group]')) {
       let matches = 0;
       for (const item of group.querySelectorAll('[data-search]')) {
-        const match = !searching || terms.every((term) => item.dataset.search.includes(term));
+        const match = !searching || terms.every((term) => haystack(item).includes(term));
         item.hidden = !match;
         if (match && !('sdk' in item.dataset)) matches++;
       }
@@ -43,7 +45,7 @@ export default function GridFilter({ gridId, options, initial, fixed, search, fi
     // While searching, the SDK card shows on its own (after the groups) when it matches.
     let sdkMatch = false;
     for (const sdk of grid.querySelectorAll('.sdk-filtered [data-search]')) {
-      sdkMatch = !searching || terms.every((term) => sdk.dataset.search.includes(term));
+      sdkMatch = !searching || terms.every((term) => haystack(sdk).includes(term));
       sdk.hidden = !sdkMatch;
     }
     for (const button of grid.querySelectorAll('.filters .chip')) button.setAttribute('aria-pressed', String(button.value === nextCategory));

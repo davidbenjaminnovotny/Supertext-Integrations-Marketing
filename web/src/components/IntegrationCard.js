@@ -1,3 +1,4 @@
+import { shortUploadPath } from '@/lib/strapi';
 import { localizeVersions } from '@/lib/versions';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -8,14 +9,15 @@ export function integrationHref(item, locale) {
   return `/${locale}/integrations/${item.slug}`;
 }
 
-// The status shows on the integration's own page, not on the card.
+// The status shows on the integration's own page, not on the card. `search` holds only the words not
+// visible on the card (type, technology, keywords): the search adds the card's text (GridFilter.js).
 export default function IntegrationCard({ item, locale, t, search }) {
   return (
     <Link href={integrationHref(item, locale)} className={`tile integration${item.stage === 'roadmap' ? ' planned' : ''}`} data-search={search}>
       <div className="shot" aria-hidden={!item.screenshot}>
         {item.screenshot ? (
           <Image
-            src={item.screenshot.src}
+            src={shortUploadPath(item.screenshot.src)}
             alt={item.screenshot.alt}
             width={item.screenshot.width}
             height={item.screenshot.height}

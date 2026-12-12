@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Lighter integration grid (home and /integrations, about a third less HTML): the system icons come from one shared, cached file instead of being drawn into every page twice; card screenshots use short image addresses (`/cms/…`) and fewer image widths; the search reads the card's own text, so the hidden search words only hold what isn't visible.
 - Faster pages: images as AVIF where the browser takes it (about 30% smaller than WebP), the first news covers on /news loaded first instead of lazily, and the stylesheet inside each page's `<head>`, once (our server inlines it; the page no longer waits for a separate stylesheet request).
 - Go-Live Check page: the card updates read the page without its blocks and changed nothing; `2026-12-go-live-check-cards` applies the new card texts (images under *Technical*, Brotli under *SEO*), with the whole page populated so nothing else is lost.
 - Brotli compression: pages, page data, the sitemap and llms.txt are sent with Brotli (the home page 72 → about 47 KB), scripts and stylesheets as Brotli copies made at build time (the main script 46 → 39 KB); gzip for browsers without Brotli. Next.js only does gzip, so a small wrapper does it (`web/server/compress.js`).
