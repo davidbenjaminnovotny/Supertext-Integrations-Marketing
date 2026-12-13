@@ -2682,6 +2682,14 @@ const UPDATES = [
   // The three above read the page without its blocks (populate not under `blocks`) and changed nothing.
   { id: '2026-12-website-speed-article', run: (strapi) => addDraftArticle(strapi, 'website-speed') },
   { id: '2026-12-website-speed-publish', run: (strapi) => publishArticle(strapi, 'website-speed', '2026-12-14T07:00:00.000Z', '2026-12-13T19:30:00.000Z') },
+  {
+    // Supertext helps with multilingual sites, not with other sites' speed.
+    id: '2026-12-website-speed-cta',
+    run: (strapi) =>
+      replaceInArticle(strapi, 'website-speed', [
+        ['Do you want to know how fast your own multilingual website is?', 'Do you want to improve your own multilingual website?'],
+      ]),
+  },
   { id: '2026-12-go-live-check-cards', run: (strapi) => goLiveCheckCards(strapi, { Technical: [TECHNICAL_V1, TECHNICAL_V2], SEO: SEO_V1 }) },
 ];
 

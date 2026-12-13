@@ -120,4 +120,4 @@ The next ideas, should we want 99 or 100:
 - **A CDN in front of the site**, with servers in Zurich instead of Amsterdam and Early Hints that reach the browser.
 - **Real-user data.** Google's PageSpeed Insights and the Core Web Vitals in Search Console show how fast the site is for actual visitors, without the noise of a single test machine.
 
-Do you want to know how fast your own multilingual website is? [Talk to us](https://www.supertext.com/en/contact).
+Do you want to improve your own multilingual website? [Talk to us](https://www.supertext.com/en/contact).
