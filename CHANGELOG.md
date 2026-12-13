@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Language menu: on an article that exists only in some languages (German-only news), the other languages link to their news list instead of an address that redirects there, so search engines no longer report those addresses as "Page with redirect".
 - /de/… and /fr/… no longer redirect (moved to /de-ch/… and /fr-ch/… on 29 November 2026).
 - News: the article *How we made this website twice as fast* (published 13 December), with seven charts. Article Markdown now shows tables (two older articles had tables that appeared as plain text), strikethrough and images with a fixed size.
 - Lighter integration grid (home and /integrations, about a third less HTML): the system icons come from one shared, cached file instead of being drawn into every page twice; card screenshots use short image addresses (`/cms/…`) and fewer image widths; the search reads the card's own text, so the hidden search words only hold what isn't visible.

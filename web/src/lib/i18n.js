@@ -120,6 +120,18 @@ export const newsLocale = (code) => siteLanguage(code).news || siteLanguage(code
  * with /de/ in CMS texts still turn into the reader's language.
  */
 export const MOVED_LOCALES = { de: 'de-ch', fr: 'fr-ch' };
+/**
+ * The address of the current page (`rest`, the path without its language) in another site language.
+ * Pages and integrations fall back to English, so they exist in every language; an article exists only
+ * in the news languages that have it (`newsGaps`: slug → those news languages, only for articles missing
+ * somewhere), and elsewhere the link goes to that language's news list instead of a redirect.
+ */
+export function languagePath(code, rest, newsGaps = {}) {
+  const article = rest.match(/^\/news\/([^/?#]+)/);
+  const versions = article && newsGaps[article[1]];
+  if (versions && !versions.includes(newsLocale(code))) return `/${code}/news`;
+  return `/${code}${rest}`;
+}
 /** Matches the language segment at the start of a path. */
 export const LOCALE_PREFIX = new RegExp(`^/(${[...LOCALES, ...Object.keys(MOVED_LOCALES)].map((c) => c.replace('-', '\\-')).join('|')})(?=/|\\?|#|$)`);
 

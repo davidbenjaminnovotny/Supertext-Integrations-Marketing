@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { LOCALE_PREFIX, SITE_LANGUAGES, langTag } from '@/lib/i18n';
+import { LOCALE_PREFIX, SITE_LANGUAGES, langTag, languagePath } from '@/lib/i18n';
 
 // Variants of one language (Deutsch (Schweiz), Deutsch (Deutschland) …) under one heading; a
 // family with a single version (and every language not listed here) is a plain option.
@@ -50,21 +50,24 @@ export function LanguageLinks({ locale, href }) {
   );
 }
 
-/** `/<code>/…`: the current page in another language (no query string, see LanguageSwitcher). */
-export function useLanguageHref() {
+/**
+ * `/<code>/…`: the current page in another language (no query string, see LanguageSwitcher); for an
+ * article that language doesn't have, its news list (`newsGaps`, from getNewsGaps()).
+ */
+export function useLanguageHref(newsGaps) {
   const rest = (usePathname() || '/').replace(LOCALE_PREFIX, '');
-  return (code) => `/${code}${rest}`;
+  return (code) => languagePath(code, rest, newsGaps);
 }
 
 /**
  * The language menu: a button that opens a list of real links (<details> with <a href>), so search
  * engines find every language version of the page in the HTML, and it works without JavaScript.
- * Each link goes to the same page in that language; the list closes on Escape and on a click outside.
+ * Each link goes to the same page in that language (an article's news list where it has no version); the list closes on Escape and on a click outside.
  */
-export default function LanguageSwitcher({ locale, label, icon }) {
+export default function LanguageSwitcher({ locale, label, icon, newsGaps }) {
   const ref = useRef(null);
   // No query string: useSearchParams would keep the menu out of the server-rendered HTML.
-  const href = useLanguageHref();
+  const href = useLanguageHref(newsGaps);
   useEffect(() => {
     const close = (event) => {
       const menu = ref.current;

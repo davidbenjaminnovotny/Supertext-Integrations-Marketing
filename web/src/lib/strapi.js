@@ -120,6 +120,18 @@ export async function translatedLocales(path, slug) {
   return found.filter(Boolean);
 }
 
+/**
+ * Articles missing in some news language: slug → the news languages that have it (e.g. German-only
+ * articles → ['de-ch']). The language menu links those languages' news lists instead of an address
+ * that only redirects (search engines report those as "Page with redirect").
+ */
+export async function getNewsGaps() {
+  const lists = await Promise.all(NEWS_LOCALES.map((locale) => listAll('/articles', locale, ['slug']).then((items) => [locale, items])));
+  const where = new Map();
+  for (const [locale, items] of lists) for (const { slug } of items) where.set(slug, [...(where.get(slug) || []), locale]);
+  return Object.fromEntries([...where].filter(([, locales]) => locales.length < NEWS_LOCALES.length));
+}
+
 /** Slugs and last changes of everything in one locale, for the sitemap and llms.txt. */
 export async function listAll(path, locale, fields = ['slug', 'updatedAt'], extra = {}) {
   return (await strapi(path, { locale, fields, pagination: { pageSize: 200 }, ...extra }).catch(() => [])) || [];

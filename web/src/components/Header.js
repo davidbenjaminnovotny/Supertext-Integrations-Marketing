@@ -9,12 +9,12 @@ import { Chevron, MenuIcon, TranslateIcon } from './Icons';
 import { localizeHref, loginUrl } from '@/lib/i18n';
 import { hasSupertextWording, supertextFooter, supertextMenu } from '@/lib/supertextMenu';
 
-export default function Header({ global, locale, t }) {
+export default function Header({ global, locale, t, newsGaps }) {
   const [open, setOpen] = useState(null); // index of the open dropdown
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [languages, setLanguages] = useState(false); // the side menu shows the language list
-  const languageHref = useLanguageHref();
+  const languageHref = useLanguageHref(newsGaps);
   const ref = useRef(null);
   const pathname = usePathname();
 

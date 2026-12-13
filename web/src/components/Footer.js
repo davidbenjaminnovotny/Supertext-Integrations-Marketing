@@ -36,7 +36,7 @@ const SOCIAL_ICONS = {
  * Get started) and supertext.com's Contact, Legal and Company columns in supertext.com's own wording
  * (lib/supertextMenu.js), then the language menu, the note and the social links.
  */
-export default function Footer({ global, locale, t }) {
+export default function Footer({ global, locale, t, newsGaps }) {
   const supertext = supertextFooter(locale);
   // The note in supertext.com's wording where it has the language, otherwise the CMS's translation.
   const note = hasSupertextWording(locale) ? supertext.note : String(global?.footerNote || '').replace(/\s*🇨🇭\s*$/u, '');
@@ -65,7 +65,7 @@ export default function Footer({ global, locale, t }) {
           <p className="footer-translated"><WithLinks text={t.machineTranslated} /></p>
         )}
         <div className="footer-bottom">
-          <LanguageSwitcher locale={locale} label={t.language} icon />
+          <LanguageSwitcher locale={locale} label={t.language} icon newsGaps={newsGaps} />
           {note && <span className="footer-note">{note} <SwissFlag /></span>}
           <ul className="footer-social">
             {SOCIAL.map((s) => (

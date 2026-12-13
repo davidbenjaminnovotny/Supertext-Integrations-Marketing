@@ -96,3 +96,18 @@ test('the Swiss German dialects are kept out of search, everything else is index
   assert.equal(indexedLanguage('gsw-be'), false);
   assert.deepEqual(INDEXED_LOCALES, LOCALES.filter((l) => !l.startsWith('gsw')));
 });
+
+test('the language menu links an article only where it exists, else that language\'s news list', async () => {
+  const { languagePath } = await import('../src/lib/i18n.js');
+  const gaps = { 'joomla-automatisch-uebersetzen': ['de-ch'] };
+  assert.equal(languagePath('it', '/news/joomla-automatisch-uebersetzen', gaps), '/it/news');
+  assert.equal(languagePath('en', '/news/joomla-automatisch-uebersetzen', gaps), '/en/news');
+  // de-de and gsw-zh show de-ch's articles
+  assert.equal(languagePath('de-de', '/news/joomla-automatisch-uebersetzen', gaps), '/de-de/news/joomla-automatisch-uebersetzen');
+  assert.equal(languagePath('gsw-zh', '/news/joomla-automatisch-uebersetzen', gaps), '/gsw-zh/news/joomla-automatisch-uebersetzen');
+  // articles in every news language, other pages: unchanged
+  assert.equal(languagePath('it', '/news/website-speed', gaps), '/it/news/website-speed');
+  assert.equal(languagePath('it', '/integrations/joomla', gaps), '/it/integrations/joomla');
+  assert.equal(languagePath('it', '', gaps), '/it');
+  assert.equal(languagePath('it', '/news', gaps), '/it/news');
+});

@@ -6,7 +6,7 @@ import Announcement from '@/components/Announcement';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PreviewListener from '@/components/PreviewListener';
-import { getGlobal } from '@/lib/strapi';
+import { getGlobal, getNewsGaps } from '@/lib/strapi';
 import { LOCALES, isLocale, langTag } from '@/lib/i18n';
 import { JsonLd, ORG, SITE_URL, metaDescription, robotsFor, translatedBy } from '@/lib/seo';
 import '../globals.css';
@@ -54,7 +54,7 @@ export default async function LocaleLayout({ children, params }) {
   preload('/fonts/ABCGintoNord-Regular.woff2', { as: 'font', type: 'font/woff2', crossOrigin: '' });
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const [{ isEnabled: preview }, global] = await Promise.all([draftMode(), getGlobal(locale).catch(() => null)]);
+  const [{ isEnabled: preview }, global, newsGaps] = await Promise.all([draftMode(), getGlobal(locale).catch(() => null), getNewsGaps().catch(() => ({}))]);
   const t = await getStrings(locale);
   const strapiOrigin = (process.env.STRAPI_PUBLIC_URL || process.env.STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
   return (
@@ -85,9 +85,9 @@ export default async function LocaleLayout({ children, params }) {
           </div>
         )}
         <Announcement announcement={global?.announcement} locale={locale} />
-        <Header global={global} locale={locale} t={{ language: t.language, menu: t.menu, changeLanguage: t.changeLanguage, back: t.back }} />
+        <Header global={global} locale={locale} t={{ language: t.language, menu: t.menu, changeLanguage: t.changeLanguage, back: t.back }} newsGaps={newsGaps} />
         <main>{children}</main>
-        <Footer global={global} locale={locale} t={t} />
+        <Footer global={global} locale={locale} t={t} newsGaps={newsGaps} />
       </body>
     </html>
   );
