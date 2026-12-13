@@ -2250,6 +2250,20 @@ async function addDraftArticle(strapi, slug) {
   return true;
 }
 
+/**
+ * Publishes a news article's English draft as it stands (with an editor's changes). `date`: the new
+ * date, set only while the article still has the date it was created with (`from`).
+ */
+async function publishArticle(strapi, slug, from, date) {
+  const docs = strapi.documents('api::article.article');
+  const draft = await docs.findFirst({ locale: 'en', status: 'draft', filters: { slug }, fields: ['date'] });
+  if (!draft) return true;
+  if (date && new Date(draft.date).toISOString() === from) await docs.update({ documentId: draft.documentId, locale: 'en', data: { date } });
+  await docs.publish({ documentId: draft.documentId, locale: 'en' });
+  strapi.log.info(`[setup] News article ${slug} published`);
+  return true;
+}
+
 /** The Craft CMS 1.1 news article (its own update: 2026-11-craft-1-1 may have run before the article existed). */
 async function addCraft11News(strapi) {
   const ARTICLE = 'api::article.article';
@@ -2667,6 +2681,7 @@ const UPDATES = [
   { id: '2026-12-go-live-check-diagnose', run: goLiveCheckDiagnose },
   // The three above read the page without its blocks (populate not under `blocks`) and changed nothing.
   { id: '2026-12-website-speed-article', run: (strapi) => addDraftArticle(strapi, 'website-speed') },
+  { id: '2026-12-website-speed-publish', run: (strapi) => publishArticle(strapi, 'website-speed', '2026-12-14T07:00:00.000Z', '2026-12-13T19:30:00.000Z') },
   { id: '2026-12-go-live-check-cards', run: (strapi) => goLiveCheckCards(strapi, { Technical: [TECHNICAL_V1, TECHNICAL_V2], SEO: SEO_V1 }) },
 ];
 

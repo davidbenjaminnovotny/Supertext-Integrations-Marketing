@@ -21,7 +21,7 @@ const bodyFile = (slug) => require('fs').readFileSync(require('path').join(__dir
 module.exports = [
   article(
     'website-speed',
-    '2026-12-14T07:00:00.000Z',
+    '2026-12-13T19:30:00.000Z',
     'website',
     [],
     'How we made this website twice as fast',
