@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- /de/… and /fr/… no longer redirect (moved to /de-ch/… and /fr-ch/… on 29 November 2026).
 - News: the article *How we made this website twice as fast* (draft, for review), with seven charts. Article Markdown now shows tables (two older articles had tables that appeared as plain text), strikethrough and images with a fixed size.
 - Lighter integration grid (home and /integrations, about a third less HTML): the system icons come from one shared, cached file instead of being drawn into every page twice; card screenshots use short image addresses (`/cms/…`) and fewer image widths; the search reads the card's own text, so the hidden search words only hold what isn't visible.
 - Faster pages: images as AVIF where the browser takes it (about 30% smaller than WebP), the first news covers on /news loaded first instead of lazily, and the stylesheet inside each page's `<head>`, once (our server inlines it; the page no longer waits for a separate stylesheet request).

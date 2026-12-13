@@ -115,9 +115,9 @@ export const NEWS_LOCALES = SITE_LANGUAGES.filter((l) => !l.news).map((l) => l.c
 /** The site language whose article a news page shows (itself, or de-ch / fr-ch). */
 export const newsLocale = (code) => siteLanguage(code).news || siteLanguage(code).code;
 /**
- * Old addresses (/de/…, /fr/…) and where they went in November 2026. The proxy redirects them
- * for two weeks; LOCALE_PREFIX keeps recognising them for good, so links written with /de/ in
- * CMS texts still turn into the reader's language.
+ * Old addresses (/de/…, /fr/…) and where they went in November 2026. The proxy's redirect was
+ * removed on 13 December 2026; LOCALE_PREFIX keeps recognising them for good, so links written
+ * with /de/ in CMS texts still turn into the reader's language.
  */
 export const MOVED_LOCALES = { de: 'de-ch', fr: 'fr-ch' };
 /** Matches the language segment at the start of a path. */
