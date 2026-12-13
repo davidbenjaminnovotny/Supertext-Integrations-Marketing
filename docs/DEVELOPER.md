@@ -146,7 +146,7 @@ The Strapi locales are created on start (`cms/src/index.js` → `LOCALES`, throu
 
 **Regional news links:** links to an article from a regional variant go to its parent's address (`articleHref()`, and `localizeHref()` for links in CMS texts: `/de-de/news/x` → `/de-ch/news/x`), the address the article's canonical names; the news list stays in the reader's language. Structured data uses language tags (`inLanguage: de-CH`).
 
-**Old addresses:** `/de/…` and `/fr/…` became `/de-ch/…` and `/fr-ch/…` on 29 November 2026. `web/src/proxy.js` redirected them (308) for two weeks; the redirect was removed on 13 December 2026, so `/de/…` and `/fr/…` now answer 404; `LOCALE_PREFIX` keeps recognising `/de/` and `/fr/` in CMS links for good. Stripe and support emails use the base language (`baseLanguage()` in `cms/src/site-languages.js`), links back to the site the site code.
+**Old addresses:** `/de/…` and `/fr/…` became `/de-ch/…` and `/fr-ch/…` on 29 November 2026. `web/src/proxy.js` redirects them (308): first for two weeks, then again from 13 December 2026 (removing it had sent `/de/…` to `/en/de/…`, a 404, while Search Console still listed the old addresses) until 10 January 2027, when the redirect is removed; `LOCALE_PREFIX` keeps recognising `/de/` and `/fr/` in CMS links for good. Stripe and support emails use the base language (`baseLanguage()` in `cms/src/site-languages.js`), links back to the site the site code.
 
 ## Language names for Switzerland
 

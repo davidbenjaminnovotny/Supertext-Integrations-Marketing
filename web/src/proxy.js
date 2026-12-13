@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { DEFAULT_LOCALE, LOCALES } from '@/lib/i18n';
+import { DEFAULT_LOCALE, LOCALES, MOVED_LOCALES } from '@/lib/i18n';
 import { CSP_REPORT_URL, contentSecurityPolicy, newNonce } from '@/lib/csp';
 
 const strapiUrl = (process.env.STRAPI_PUBLIC_URL || process.env.STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
@@ -21,6 +21,10 @@ export function proxy(request) {
     response.headers.set('Reporting-Endpoints', `csp="${CSP_REPORT_URL}"`);
     return response;
   }
+  // /de/… and /fr/… moved to /de-ch/… and /fr-ch/… (November 2026): permanent redirect again from
+  // 13 December 2026 until 10 January 2027, then removed (docs/DEVELOPER.md → Old addresses).
+  const moved = pathname.match(/^\/(de|fr)(\/.*)?$/);
+  if (moved) return NextResponse.redirect(new URL(`/${MOVED_LOCALES[moved[1]]}${moved[2] || ''}${search}`, request.url), 308);
   const wanted = (request.headers.get('accept-language') || '')
     .split(',')
     .map((part) => part.split(';')[0].trim().toLowerCase());
