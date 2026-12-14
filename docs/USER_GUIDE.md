@@ -7,7 +7,7 @@ Log in to the Strapi admin at `https://<cms>/admin`. All content is under **Cont
 | **Page** | A page of the site, built from blocks. The slug `home` is the start page; `pricing` and `integrations` are the other main pages. |
 | **Integration** | One Supertext plugin: its name, category, description and GitHub repository. Each one gets its own page under `/integrations/<slug>`. |
 | **Service plan** | A subscription in the shop: name, prices, features and the Stripe price IDs. |
-| **Global** | Announcement bar, header menu, header buttons, footer columns and default SEO texts. |
+| **Global** | Announcement bar, header menu, header buttons, footer columns and default SEO texts. For the time being, links to *Pricing* in the header menu and footer columns are not shown on the website (the Pricing page and its *See plans* buttons stay). |
 | **GitHub release** | Filled in automatically every hour and on every deploy. Don't edit it. |
 | **Subscription** | Orders from the shop, written by Stripe. Stripe is the reference; changes here aren't sent back. |
 | **Support request** | Requests from the support page, with the sender's contact details and the linked GitHub issue. |

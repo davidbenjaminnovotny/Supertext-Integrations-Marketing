@@ -1,5 +1,6 @@
 import CmsLink from './CmsLink';
 import LanguageSwitcher from './LanguageSwitcher';
+import { withoutHiddenLinks } from '@/lib/hidden-links';
 import { siteLanguage } from '@/lib/i18n';
 import { SOCIAL, hasSupertextWording, supertextFooter } from '@/lib/supertextMenu';
 
@@ -40,7 +41,7 @@ export default function Footer({ global, locale, t, newsGaps }) {
   const supertext = supertextFooter(locale);
   // The note in supertext.com's wording where it has the language, otherwise the CMS's translation.
   const note = hasSupertextWording(locale) ? supertext.note : String(global?.footerNote || '').replace(/\s*🇨🇭\s*$/u, '');
-  const columns = [...(global?.footerColumns || []), ...supertext.columns];
+  const columns = [...withoutHiddenLinks(global?.footerColumns || []), ...supertext.columns];
   return (
     <footer className="footer">
       <div className="container footer-inner">

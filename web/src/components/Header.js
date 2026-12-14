@@ -7,6 +7,7 @@ import CmsLink from './CmsLink';
 import { LanguageLinks, useLanguageHref } from './LanguageSwitcher';
 import { Chevron, MenuIcon, TranslateIcon } from './Icons';
 import { localizeHref, loginUrl } from '@/lib/i18n';
+import { withoutHiddenLinks } from '@/lib/hidden-links';
 import { hasSupertextWording, supertextFooter, supertextMenu } from '@/lib/supertextMenu';
 
 export default function Header({ global, locale, t, newsGaps }) {
@@ -34,7 +35,7 @@ export default function Header({ global, locale, t, newsGaps }) {
     };
   }, []);
 
-  const nav = global?.navigation || [];
+  const nav = withoutHiddenLinks(global?.navigation || []);
   const menu = supertextMenu(locale);
   // Supertext's login page in the reader's language, whatever address the CMS has.
   // Its label is supertext.com's where supertext.com has the reader's language.
