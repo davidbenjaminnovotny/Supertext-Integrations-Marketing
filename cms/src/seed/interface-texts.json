@@ -221,6 +221,8 @@
   "gettingStarted": "Getting started",
   "gettingStartedSignIn": "No Supertext account yet? [Create one at supertext.com]({account}). Then sign in to the add-ins with it; no API key is needed.",
   "gettingStartedText": "No Supertext account yet? [Create one at supertext.com]({account}). Generate your API key at [supertext.com → Integrations → API]({apiKey}) (requires the Admin role).",
+  "gettingStartedPlatform": "No Supertext account yet? [Create one at platform.supertext.com]({account}). Generate your workspace key at [platform.supertext.com → Settings → Integrations → API keys]({apiKey}).",
+  "gettingStartedPlatformOption": "Using Supertext’s platform API (Classic API off)? [Create an account at platform.supertext.com]({account}) and generate a workspace key at [platform.supertext.com → Settings → Integrations → API keys]({apiKey}).",
   "supportForPlatform": "Support for {system}",
   "supportForPlatformText": "Help with setup, updates and questions, with guaranteed response times.",
   "seePlans": "See plans",

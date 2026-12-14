@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Integration pages on Supertext's platform API link to platform.supertext.com in *Getting started*: Xperience by Kentico and Drupal (API v2) only there (sign-up, Settings → Integrations → API keys), Craft CMS, HubSpot and the two WordPress plugins in an extra line for *Classic API* off (`web/src/lib/platformApi.js`). The news article on Webflow, Kentico and Drupal (API v2) says the same (content update `2026-12-platform-key-links`).
 - Pricing is hidden for the time being: not in the header and footer menus, no *See plans* buttons (home page, integration pages, call-to-action bands). The page itself stays reachable; one list in the code brings it all back.
 - News article *How we made this website twice as fast*: the closing line now offers help with multilingual websites, not with their speed.
 - Language menu: on an article that exists only in some languages (German-only news), the other languages link to their news list instead of an address that redirects there, so search engines no longer report those addresses as "Page with redirect".

@@ -2691,6 +2691,11 @@ const UPDATES = [
       ]),
   },
   { id: '2026-12-go-live-check-cards', run: (strapi) => goLiveCheckCards(strapi, { Technical: [TECHNICAL_V1, TECHNICAL_V2], SEO: SEO_V1 }) },
+  // Kentico and Drupal (API v2) use platform.supertext.com's accounts and workspace keys, not supertext.com → Integrations → API.
+  { id: '2026-12-platform-key-links', run: (strapi) => replaceInArticle(strapi, 'webflow-kentico-drupal', [[
+    'Generate your API key at [supertext.com → Integrations → API](https://www.supertext.com/en/integrations/api) (requires the Admin role). Missing your system?',
+    "Generate your API key at [supertext.com → Integrations → API](https://www.supertext.com/en/integrations/api) (requires the Admin role). Xperience by Kentico and Drupal on API v2 use Supertext's platform API instead: [create an account at platform.supertext.com](https://platform.supertext.com/en/signup) and generate a workspace key at [platform.supertext.com → Settings → Integrations → API keys](https://platform.supertext.com/en/settings/integrations). Missing your system?",
+  ]]) },
 ];
 
 /**

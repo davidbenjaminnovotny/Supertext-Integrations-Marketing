@@ -72,7 +72,7 @@ It supports Drupal 10.3 and 11 and is in development; it can be installed next t
 
 ## Getting started
 
-No Supertext account yet? [Create one at supertext.com](https://www.supertext.com/person/en/account/signin). Generate your API key at [supertext.com → Integrations → API](https://www.supertext.com/en/integrations/api) (requires the Admin role). Missing your system? The [roadmap](/en/roadmap) shows what comes next, and you can request the plugin you need.
+No Supertext account yet? [Create one at supertext.com](https://www.supertext.com/person/en/account/signin). Generate your API key at [supertext.com → Integrations → API](https://www.supertext.com/en/integrations/api) (requires the Admin role). Xperience by Kentico and Drupal on API v2 use Supertext's platform API instead: [create an account at platform.supertext.com](https://platform.supertext.com/en/signup) and generate a workspace key at [platform.supertext.com → Settings → Integrations → API keys](https://platform.supertext.com/en/settings/integrations). Missing your system? The [roadmap](/en/roadmap) shows what comes next, and you can request the plugin you need.
 `,
     { title: 'New: Webflow, Xperience by Kentico and Drupal API v2 | Supertext', description: 'Supertext now translates Webflow sites through Webflow Localize, Xperience by Kentico content from a Supertext tab, and Drupal TMGMT jobs with AI and expert review.' }
   ),

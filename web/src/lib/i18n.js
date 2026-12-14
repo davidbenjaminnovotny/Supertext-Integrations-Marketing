@@ -359,6 +359,8 @@ const STRINGS = {
     gettingStarted: 'Getting started',
     gettingStartedSignIn: 'No Supertext account yet? [Create one at supertext.com]({account}). Then sign in to the add-ins with it; no API key is needed.',
     gettingStartedText: 'No Supertext account yet? [Create one at supertext.com]({account}). Generate your API key at [supertext.com → Integrations → API]({apiKey}) (requires the Admin role).',
+    gettingStartedPlatform: 'No Supertext account yet? [Create one at platform.supertext.com]({account}). Generate your workspace key at [platform.supertext.com → Settings → Integrations → API keys]({apiKey}).',
+    gettingStartedPlatformOption: 'Using Supertext’s platform API (Classic API off)? [Create an account at platform.supertext.com]({account}) and generate a workspace key at [platform.supertext.com → Settings → Integrations → API keys]({apiKey}).',
     supportForPlatform: 'Support for {system}',
     supportForPlatformText: 'Help with setup, updates and questions, with guaranteed response times.',
     seePlans: 'See plans',
@@ -642,6 +644,8 @@ const STRINGS = {
     gettingStarted: 'Erste Schritte',
     gettingStartedSignIn: 'Noch kein Supertext-Konto? [Erstellen Sie eines auf supertext.com]({account}). Melden Sie sich damit in den Add-ins an; ein API-Schlüssel ist nicht nötig.',
     gettingStartedText: 'Noch kein Supertext-Konto? [Erstellen Sie eines auf supertext.com]({account}). Ihren API-Schlüssel erzeugen Sie unter [supertext.com → Integrations → API]({apiKey}) (Admin-Rolle erforderlich).',
+    gettingStartedPlatform: 'Noch kein Supertext-Konto? [Erstellen Sie eines auf platform.supertext.com]({account}). Ihren Workspace-Schlüssel erzeugen Sie unter [platform.supertext.com → Settings → Integrations → API keys]({apiKey}).',
+    gettingStartedPlatformOption: 'Sie nutzen die Plattform-API von Supertext (klassische API aus)? [Erstellen Sie ein Konto auf platform.supertext.com]({account}) und erzeugen Sie einen Workspace-Schlüssel unter [platform.supertext.com → Settings → Integrations → API keys]({apiKey}).',
     supportForPlatform: 'Support für {system}',
     supportForPlatformText: 'Hilfe bei Einrichtung, Updates und Fragen, mit garantierten Antwortzeiten.',
     seePlans: 'Pläne ansehen',
@@ -924,6 +928,8 @@ const STRINGS = {
     gettingStarted: 'Premiers pas',
     gettingStartedSignIn: 'Pas encore de compte Supertext ? [Créez-en un sur supertext.com]({account}). Connectez-vous ensuite aux compléments avec ce compte ; aucune clé API n’est nécessaire.',
     gettingStartedText: 'Pas encore de compte Supertext ? [Créez-en un sur supertext.com]({account}). Générez votre clé API sous [supertext.com → Integrations → API]({apiKey}) (rôle Admin requis).',
+    gettingStartedPlatform: 'Pas encore de compte Supertext ? [Créez-en un sur platform.supertext.com]({account}). Générez votre clé d’espace de travail sous [platform.supertext.com → Settings → Integrations → API keys]({apiKey}).',
+    gettingStartedPlatformOption: 'Vous utilisez l’API de plateforme de Supertext (API classique désactivée) ? [Créez un compte sur platform.supertext.com]({account}) et générez une clé d’espace de travail sous [platform.supertext.com → Settings → Integrations → API keys]({apiKey}).',
     supportForPlatform: 'Support pour {system}',
     supportForPlatformText: 'De l’aide pour l’installation, les mises à jour et vos questions, avec des délais de réponse garantis.',
     seePlans: 'Voir les plans',
@@ -1206,6 +1212,8 @@ const STRINGS = {
     gettingStarted: 'Primi passi',
     gettingStartedSignIn: 'Non ha ancora un account Supertext? [Ne crei uno su supertext.com]({account}). Poi acceda ai componenti aggiuntivi con questo account; non serve una chiave API.',
     gettingStartedText: 'Non ha ancora un account Supertext? [Ne crei uno su supertext.com]({account}). Generi la Sua chiave API in [supertext.com → Integrations → API]({apiKey}) (richiede il ruolo Admin).',
+    gettingStartedPlatform: 'Non ha ancora un account Supertext? [Ne crei uno su platform.supertext.com]({account}). Generi la Sua chiave di workspace in [platform.supertext.com → Settings → Integrations → API keys]({apiKey}).',
+    gettingStartedPlatformOption: 'Usa l’API di piattaforma di Supertext (API classica disattivata)? [Crei un account su platform.supertext.com]({account}) e generi una chiave di workspace in [platform.supertext.com → Settings → Integrations → API keys]({apiKey}).',
     supportForPlatform: 'Supporto per {system}',
     supportForPlatformText: 'Aiuto per configurazione, aggiornamenti e domande, con tempi di risposta garantiti.',
     seePlans: 'Vedere i piani',
@@ -1273,6 +1281,9 @@ export const loginUrl = (code) =>
 export const ACCOUNT_URL = 'https://www.supertext.com/person/en/account/signin';
 // nosemgrep: node_api_key -- a public URL (the page where the key is generated), not a key
 export const KEY_PAGE_URL = 'https://www.supertext.com/en/integrations/api';
+/** Supertext's platform API (API v2): accounts and workspace keys are made on platform.supertext.com. */
+export const PLATFORM_ACCOUNT_URL = 'https://platform.supertext.com/en/signup';
+export const PLATFORM_KEY_URL = 'https://platform.supertext.com/en/settings/integrations';
 
 /**
  * The reviewed string table of a language (plain object, so it can be passed to client
