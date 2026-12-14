@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Pricing is hidden in the header and footer menus for the time being (the page and its *See plans* buttons stay).
+- Pricing is hidden for the time being: not in the header and footer menus, no *See plans* buttons (home page, integration pages, call-to-action bands). The page itself stays reachable; one list in the code brings it all back.
 - News article *How we made this website twice as fast*: the closing line now offers help with multilingual websites, not with their speed.
 - Language menu: on an article that exists only in some languages (German-only news), the other languages link to their news list instead of an address that redirects there, so search engines no longer report those addresses as "Page with redirect".
 - /de/… and /fr/… redirect permanently to /de-ch/… and /fr-ch/… again until 10 January 2027 (without the redirect they ended up on a 404 page).

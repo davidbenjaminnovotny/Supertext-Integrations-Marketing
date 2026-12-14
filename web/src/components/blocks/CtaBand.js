@@ -1,6 +1,10 @@
 import CmsLink from '../CmsLink';
+import { isHiddenLink } from '@/lib/hidden-links';
 
+/** A call-to-action band; left out while all its buttons lead to hidden pages (lib/hidden-links.js). */
 export default function CtaBand({ block, locale }) {
+  const ctas = [block.primaryCta, block.secondaryCta].filter((cta) => cta?.url);
+  if (ctas.length && ctas.every((cta) => isHiddenLink(cta.url))) return null;
   return (
     <section className="section">
       <div className="container">

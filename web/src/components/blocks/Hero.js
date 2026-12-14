@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import CmsLink from '../CmsLink';
 import { mediaUrl } from '@/lib/strapi';
+import { isHiddenLink } from '@/lib/hidden-links';
 
 export default function Hero({ block, locale }) {
   const image = mediaUrl(block.image);
@@ -12,7 +13,7 @@ export default function Hero({ block, locale }) {
           {block.eyebrow && <span className="eyebrow">{block.eyebrow}</span>}
           <h1 className="display">{block.title}</h1>
           {block.subtitle && <p className="hero-sub">{block.subtitle}</p>}
-          {(block.primaryCta || block.secondaryCta) && (
+          {[block.primaryCta, block.secondaryCta].some((cta) => cta?.url && !isHiddenLink(cta.url)) && (
             <div className={`btn-row${split ? '' : ' center'}`}>
               <CmsLink link={block.primaryCta} locale={locale} />
               <CmsLink link={block.secondaryCta} locale={locale} />
