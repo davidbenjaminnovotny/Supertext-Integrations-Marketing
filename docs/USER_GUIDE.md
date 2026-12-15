@@ -144,6 +144,21 @@ The dark bar at the very top of every page, for short-lived news like the SDK la
 
 ![An integration page](images/integration.png)
 
+## Workspace integrations
+
+*Workspace integration* is the page a Supertext customer sees in the workspace under Settings › Integrations when they open an integration (for example Microsoft Word). It is separate from the website's *Integration*: nothing here appears on this website.
+
+- **You don't create these entries.** Supertext Admin creates a draft as soon as an integration is set up there (Integrations › Integrations), with its *name* filled in. Renaming it in Admin renames it here. *environment* says which Admin made it (`testing`, `staging` or empty for production); edit only the entries of the environment you want to change.
+- **Logo, name and the button's link stay in Admin.** Here you write what the page says:
+  - *tagline*: the sentence under the name;
+  - *buttonLabel*: the text of the button at the top right, e.g. "Get it on Microsoft Marketplace" (Admin's link). Empty: "Integrate";
+  - *howItWorks* (Markdown): the *How it works* card;
+  - *screenshots* (shared by all languages): *See it in action*, in the order you put them;
+  - *featuresTitle* and *features*: the checklist card, e.g. "What Supertext does in Word";
+  - *faqTitle* and *faq*: the questions, e.g. "Questions about Supertext for Word".
+- **Publish** to show the page to customers. Until an entry is published, the integration's button opens Admin's link directly, as before. A language without its own version shows the English one. The workspace keeps the content for up to 10 minutes.
+- Deleting an integration in Admin leaves its entry here, so nothing you wrote is lost.
+
 ## Service plans and the shop
 
 - Prices are in CHF per month. *priceAnnual* is the monthly price when paid yearly; the toggle only appears if a plan's annual price differs.

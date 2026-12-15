@@ -41,6 +41,8 @@ Generate each secret with `openssl rand -base64 32`. Never commit values; they l
 | `REVALIDATE_SECRET` | The same value as on `web` (on Railway: `${{web.REVALIDATE_SECRET}}`). After every change the CMS tells the website to drop its cached content; without it changes appear within 10 minutes. |
 | `PREVIEW_SECRET` | Shared with `web`; turns on the preview pane |
 | `STRAPI_API_TOKEN` | Shared with `web`. On every start it becomes the key of the read-only API token "web". |
+| `NEO_ADMIN_STRAPI_TOKEN` | Optional. Supertext Admin's key: on every start it becomes the API token "neo-admin", which may read, create and rename *Workspace integration* entries (no delete). Admin keeps the same value as `STRAPI_ADMIN_TOKEN` (OpenBao). 32+ characters, `openssl rand -hex 32`. |
+| `NEO_PLATFORM_STRAPI_TOKEN` | Optional. The Supertext workspace's key: becomes the read-only API token "neo-platform" for *Workspace integration* entries. The workspace keeps the same value as `STRAPI_READ_TOKEN` (OpenBao). |
 | `EDITORIAL_CALENDAR_TOKEN` | Optional. Reads the editorial calendar (`GET /api/editorial-calendar`) and nothing else, for planning with Claude. 24+ characters, e.g. `openssl rand -hex 24`. |
 | `DEMO_ADMIN_EMAIL`, `DEMO_ADMIN_PASSWORD` | Super Admin, created on start if it doesn't exist |
 | `DEMO_EDITOR_EMAIL`, `DEMO_EDITOR_PASSWORD` | Editor with access to all languages, created on start if it doesn't exist |

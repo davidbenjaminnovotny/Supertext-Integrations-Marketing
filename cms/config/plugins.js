@@ -22,7 +22,7 @@ module.exports = ({ env }) => ({
       enabled: true,
       config: {
         // apiKey and endpoint come from SUPERTEXT_API_KEY / SUPERTEXT_API_ENDPOINT (plugin defaults).
-        contentTypes: ['api::interface-text.interface-text', 'api::page.page', 'api::integration.integration', 'api::service-plan.service-plan', 'api::global.global', 'api::roadmap-item.roadmap-item', 'api::article.article'],
+        contentTypes: ['api::interface-text.interface-text', 'api::page.page', 'api::integration.integration', 'api::service-plan.service-plan', 'api::global.global', 'api::roadmap-item.roadmap-item', 'api::article.article', 'api::workspace-integration.workspace-integration'],
         // CMS locale → Supertext target. de and fr are the Swiss versions; Swiss German has no
         // formal/informal setting (Supertext refuses politeness for gsw).
         locales: {

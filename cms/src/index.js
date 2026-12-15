@@ -8,6 +8,7 @@ const { runContentUpdates, articleCovers, integrationLogos } = require('./conten
 const { translateSite, INTERFACE_TARGETS } = require('./translate-site');
 const { syncInterfaceTexts } = require('./interface-texts');
 const { watchContentChanges } = require('./revalidate');
+const { ensureTokens } = require('./api-tokens');
 
 // The CMS codes de and fr are the Swiss versions (the site shows them at /de-ch/ and /fr-ch/);
 // the other variants use Supertext's own codes (Strapi's list has no Swiss German dialects).
@@ -27,9 +28,6 @@ const LOCALES = [
   { code: 'es', name: 'Spanish (es)' },
   { code: 'fi', name: 'Finnish (fi)' },
 ];
-
-/** Content types the front end reads with its API token (read only). */
-const PUBLIC_READ = ['page', 'integration', 'service-plan', 'global', 'github-release', 'roadmap-item', 'article', 'interface-text'];
 
 /**
  * Admin accounts from environment variables, so a fresh deployment is ready without
@@ -98,44 +96,6 @@ async function grantEditorAllLocales(strapi, codes) {
       where: { id: permission.id },
       data: { properties: { ...properties, locales: [...new Set([...current, ...codes])] } },
     });
-  }
-}
-
-/**
- * The front end reads content with STRAPI_API_TOKEN. Both services share that one
- * variable: here it becomes the key of a read-only custom token named "web".
- */
-async function ensureWebToken(strapi) {
-  const key = process.env.STRAPI_API_TOKEN;
-  if (!key) {
-    strapi.log.warn('[setup] STRAPI_API_TOKEN is not set: the website cannot read content');
-    return;
-  }
-  const tokens = strapi.service('admin::api-token');
-  const accessKey = tokens.hash(key);
-  const single = (name) => strapi.contentType(`api::${name}.${name}`).kind === 'singleType';
-  const permissions = PUBLIC_READ.flatMap((name) =>
-    single(name) ? [`api::${name}.${name}.find`] : [`api::${name}.${name}.find`, `api::${name}.${name}.findOne`]
-  );
-  const existing = await strapi.db.query('admin::api-token').findOne({ where: { name: 'web' } });
-  if (!existing) {
-    const created = await tokens.create({
-      name: 'web', description: 'Read-only token of the website (STRAPI_API_TOKEN)', type: 'custom', lifespan: null, permissions,
-    });
-    await strapi.db.query('admin::api-token').update({ where: { id: created.id }, data: { accessKey, encryptedKey: null } });
-    strapi.log.info('[setup] Created the "web" API token from STRAPI_API_TOKEN');
-  } else {
-    if (existing.accessKey !== accessKey) {
-      await strapi.db.query('admin::api-token').update({ where: { id: existing.id }, data: { accessKey, encryptedKey: null } });
-      strapi.log.info('[setup] Updated the "web" API token to the current STRAPI_API_TOKEN');
-    }
-    // Content types added later (roadmap items): the token gets their read permissions too.
-    const current = await tokens.getById(existing.id);
-    const granted = new Set((current?.permissions || []).map((p) => p.action || p));
-    if (permissions.some((p) => !granted.has(p))) {
-      await tokens.update(existing.id, { permissions: [...new Set([...granted, ...permissions])] });
-      strapi.log.info('[setup] Gave the "web" API token read access to new content types');
-    }
   }
 }
 
@@ -209,7 +169,7 @@ module.exports = {
     await step('Demo accounts', () => ensureAccounts(strapi));
     const codes = await step('Locales', () => ensureLocales(strapi));
     if (codes) await step('Editor locales', () => grantEditorAllLocales(strapi, codes));
-    await step('Web API token', () => ensureWebToken(strapi));
+    await step('API tokens', () => ensureTokens(strapi));
     await step('Seed content', () => seed(strapi));
     await step('Interface texts', () => syncInterfaceTexts(strapi, INTERFACE_TARGETS));
     await step('Content updates', () => runContentUpdates(strapi));

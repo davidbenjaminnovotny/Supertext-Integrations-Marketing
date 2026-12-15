@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New content type **Workspace integration**: the detail page of an integration inside the Supertext workspace (Settings › Integrations): tagline, button text, *How it works*, screenshots, a checklist and questions, translated per language. Supertext Admin creates and renames the entries itself; nothing appears on this website. Two new API tokens come from the variables `NEO_ADMIN_STRAPI_TOKEN` (Admin: read, create, rename) and `NEO_PLATFORM_STRAPI_TOKEN` (workspace: read). The Translate panel covers the new type. The website's token setup moved to `cms/src/api-tokens.js`, unchanged.
 - Links in translated texts that showed as `[text] (/address)` work again (nine places in Finnish, Czech, Greek and French (France)); the background translation now joins such links itself, and puts back placeholders it renamed (`{system}` → `{sistema}`). The repair of existing translations works again: since December it had compared only the entries' ids and changed nothing. Finnish: the category names *E-commerce*, *Email marketing*, *Design files* and *Documentation and office* were mixed up.
 - New language: Finnish `/fi/`, machine-translated from English (news shows the English articles). Dates and numbers in Finnish formats, og:locale `fi_FI`.
 - Interface texts that stayed English in Spanish, Czech, Bulgarian and Danish (for example *Support for TYPO3* and the titles of the XLIFF pages) are translated. The machine translation had left them in English or renamed their placeholders; they now have their own wording (`cms/src/seed/translations/`).
