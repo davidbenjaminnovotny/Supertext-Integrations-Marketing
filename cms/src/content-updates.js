@@ -2108,6 +2108,8 @@ const SHORT_NEWS_TITLES = {
     fr: 'Plugins Supertext\u00a0: export XLIFF, choix de la langue et plus',
     it: 'Plugin Supertext: esportazione XLIFF, scelta della lingua e altro',
   },
+  // December 2026: 73 characters.
+  'website-speed': { fr: 'Comment nous avons rendu notre site deux fois plus rapide' },
 };
 
 /**
@@ -2118,10 +2120,12 @@ const SHORT_PAGE_TITLES = {
   // bg (December 2026): 73 characters.
   // cs (December 2026): 77 characters.
   // el (December 2026): 75 characters.
+  // es (December 2026): 85 characters.
   faq: {
     bg: 'Въпроси за интеграциите на Supertext: езици, речници, цени',
     cs: 'Otázky k integracím Supertextu: jazyky, slovníky, ceny',
     el: 'Ερωτήσεις για τις ενσωματώσεις Supertext: γλώσσες, γλωσσάρια, τιμές',
+    es: 'Integraciones de Supertext: idiomas, glosarios y costes',
   },
 };
 
@@ -2657,6 +2661,7 @@ const UPDATES = [
   { id: '2026-12-short-page-titles-bg', run: (strapi) => shortNewsTitles(strapi, PAGE, SHORT_PAGE_TITLES) },
   { id: '2026-12-short-page-titles-cs', run: (strapi) => shortNewsTitles(strapi, PAGE, { faq: { cs: SHORT_PAGE_TITLES.faq.cs } }) },
   { id: '2026-12-short-page-titles-el', run: (strapi) => shortNewsTitles(strapi, PAGE, { faq: { el: SHORT_PAGE_TITLES.faq.el } }) },
+  { id: '2026-12-short-page-titles-es', run: (strapi) => shortNewsTitles(strapi, PAGE, { faq: { es: SHORT_PAGE_TITLES.faq.es } }) },
   // Supertext's own Drupal module (API v2): a page next to the drupal.org module, translated by translate-site.js.
   { id: '2026-12-drupal-v2', run: addDrupalV2 },
   // SDK page: links to the packages on Packagist, PyPI and NuGet.
@@ -2682,6 +2687,7 @@ const UPDATES = [
   // The three above read the page without its blocks (populate not under `blocks`) and changed nothing.
   { id: '2026-12-website-speed-article', run: (strapi) => addDraftArticle(strapi, 'website-speed') },
   { id: '2026-12-website-speed-publish', run: (strapi) => publishArticle(strapi, 'website-speed', '2026-12-14T07:00:00.000Z', '2026-12-13T19:30:00.000Z') },
+  { id: '2026-12-website-speed-title-fr', run: (strapi) => shortNewsTitles(strapi, undefined, { 'website-speed': SHORT_NEWS_TITLES['website-speed'] }) },
   {
     // Supertext helps with multilingual sites, not with other sites' speed.
     id: '2026-12-website-speed-cta',

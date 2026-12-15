@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New language: Finnish `/fi/`, machine-translated from English (news shows the English articles). Dates and numbers in Finnish formats, og:locale `fi_FI`.
+- Interface texts that stayed English in Spanish, Czech, Bulgarian and Danish (for example *Support for TYPO3* and the titles of the XLIFF pages) are translated. The cause in part: the machine translation renames placeholders (`{system}` → `{sistema}`); they are now put back, in every language.
+- SEO: shorter search titles where they had more than 70 characters: the Spanish FAQ page (`2026-12-short-page-titles-es`), the French article on the website speed-up (`2026-12-website-speed-title-fr`), and two title patterns in Greek.
 - Integration pages on Supertext's platform API link to platform.supertext.com in *Getting started*: Xperience by Kentico and Drupal (API v2) only there (sign-up, Settings → Integrations → API keys), Craft CMS, HubSpot and the two WordPress plugins in an extra line for *Classic API* off (`web/src/lib/platformApi.js`). The news article on Webflow, Kentico and Drupal (API v2) says the same (content update `2026-12-platform-key-links`).
 - Pricing is hidden for the time being: not in the header and footer menus, no *See plans* buttons (home page, integration pages, call-to-action bands). The page itself stays reachable; one list in the code brings it all back.
 - News article *How we made this website twice as fast*: the closing line now offers help with multilingual websites, not with their speed.

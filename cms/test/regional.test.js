@@ -8,13 +8,16 @@ const { dictionary } = require('../src/translate-site');
 const REGIONAL = ['de-DE', 'de-AT', 'fr-FR', 'gsw-u-sd-chzh', 'gsw-u-sd-chbe'];
 const marks = (text) => (text.match(/\{\w+\}|\]\([^)\s]+\)|https?:\/\/[^\s)"']+|`[^`\n]+`/g) || []).sort();
 
+// Languages added from December 2026: only the few texts the machine translation left in English.
+const ADDED = ['bg', 'cs', 'da', 'el', 'es'];
+
 test('every regional variant has reviewed wording', () => {
   for (const locale of REGIONAL) assert.ok(Object.keys(dictionary(locale) || {}).length > 100, locale);
   assert.strictEqual(dictionary('en'), null);
 });
 
 test('reviewed wording keeps placeholders, links and code of the English text', () => {
-  for (const locale of REGIONAL) {
+  for (const locale of [...REGIONAL, ...ADDED]) {
     for (const [english, text] of Object.entries(dictionary(locale))) {
       assert.deepStrictEqual(marks(text), marks(english), `${locale}: ${english.slice(0, 60)}`);
     }
@@ -46,6 +49,19 @@ test('restore puts back link targets the translation changed, and heading levels
     restoreText(english, translated),
     'Lueg [SDK](/en/sdk), [MCP](/en/integrations/claude-chatgpt-and-copilot) und [SDK](/en/sdk).\n\n## Titu'
   );
+});
+
+test('texts for the added languages match an English interface text', () => {
+  const english = new Set(Object.values(require('../src/seed/interface-texts.json')));
+  for (const locale of ADDED) for (const text of Object.keys(dictionary(locale))) assert.ok(english.has(text), `${locale}: ${text}`);
+});
+
+test('restore puts back placeholders the translation renamed', () => {
+  const { restoreText } = require('../src/translate-site');
+  assert.strictEqual(restoreText('Support for {system}', 'Soporte para {sistema}'), 'Soporte para {system}');
+  assert.strictEqual(restoreText('{system}: {video} (video)', '{vídeo} de {system}'), '{video} de {system}');
+  assert.strictEqual(restoreText('{n} of {total}', '{total}: {n}'), '{total}: {n}');
+  assert.strictEqual(restoreText('Support for {system}', 'Soporte'), 'Soporte');
 });
 
 test('reviewed wording pairs list items by address, not by position', () => {

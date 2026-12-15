@@ -11,11 +11,11 @@ const crypto = require('node:crypto');
 // The plugin translates every text field, so afterwards the parts that must stay as they are
 // get the English value back: slugs, link targets, code blocks and inline code.
 
-const TARGETS = ['de', 'fr', 'it', 'de-DE', 'de-AT', 'gsw-u-sd-chzh', 'gsw-u-sd-chbe', 'fr-FR', 'bg', 'cs', 'da', 'el', 'es'];
+const TARGETS = ['de', 'fr', 'it', 'de-DE', 'de-AT', 'gsw-u-sd-chzh', 'gsw-u-sd-chbe', 'fr-FR', 'bg', 'cs', 'da', 'el', 'es', 'fi'];
 // Regional variants added in November 2026 get everything but the news: the website shows
 // their parent language's article there (de-CH for German and Swiss German, fr-CH for French).
 // The languages added from December 2026 (bg …) get no news either: theirs are the English articles.
-const WITHOUT_NEWS = new Set(['de-DE', 'de-AT', 'gsw-u-sd-chzh', 'gsw-u-sd-chbe', 'fr-FR', 'bg', 'cs', 'da', 'el', 'es']);
+const WITHOUT_NEWS = new Set(['de-DE', 'de-AT', 'gsw-u-sd-chzh', 'gsw-u-sd-chbe', 'fr-FR', 'bg', 'cs', 'da', 'el', 'es', 'fi']);
 // Interface texts: German (Switzerland), French (Switzerland) and Italian have reviewed tables in
 // the website code, so only the other languages need them translated.
 const REVIEWED_INTERFACE = new Set(['de', 'fr', 'it']);
@@ -104,13 +104,30 @@ function restoreHeadings(source, target) {
   return restoreMatches(source, target, pattern);
 }
 
-/** Code blocks, inline code, link targets and heading levels come back from the English text. */
+/**
+ * Placeholders ({system}, {n}) the translation renamed ({sistema}) get their English name back:
+ * with one unknown and one missing it is clear which, with more they are taken in order. A text
+ * that lost a placeholder altogether stays as it is (the website then shows the English text).
+ */
+function restorePlaceholders(source, target) {
+  const original = source.match(/\{\w+\}/g);
+  if (!original) return target;
+  const pattern = /\{[^{}\n]{1,40}\}/g;
+  const found = target.match(pattern) || [];
+  const missing = original.filter((name) => !found.includes(name));
+  const unknown = found.filter((name) => !original.includes(name));
+  if (!missing.length || missing.length !== unknown.length) return target;
+  return target.replace(pattern, (name) => (original.includes(name) ? name : missing.shift()));
+}
+
+/** Code, link targets, heading levels and placeholders come back from the English text. */
 function restoreText(source, target) {
   let text = restoreMatches(source, target, /```[\s\S]*?```/g);
   text = restoreMatches(source, text, /`[^`\n]+`/g);
   text = restoreMatches(source, text, /\]\([^)\s]+\)/g);
   text = restoreLinkTargets(source, text);
   text = restoreHeadings(source, text);
+  text = restorePlaceholders(source, text);
   return text;
 }
 
@@ -329,10 +346,11 @@ async function refreshRegional(store, state, save) {
 
 // Bump to run repairRegional() once more after changing what restore() puts back.
 // 1: link targets the translation changed, heading levels (November 2026).
-const REPAIR_VERSION = 1;
+// 2: placeholders the translation renamed, {system} → {sistema} (December 2026).
+const REPAIR_VERSION = 2;
 
 /**
- * Puts back what restore() restores (code, link targets, heading levels) in the regional variants'
+ * Puts back what restore() restores (code, link targets, heading levels, placeholders) in the regional variants'
  * versions made before it did: machine translations had translated link targets into addresses
  * that don't exist. Once per REPAIR_VERSION (store key regionalRepair); a version an editor is
  * working on (unpublished changes) is left alone.
@@ -373,7 +391,7 @@ async function repairRegional(strapi, store) {
     }
   }
   await store.set({ key: 'regionalRepair', value: REPAIR_VERSION });
-  strapi.log.info(`[translate] Repaired links and headings in ${repaired} regional language versions`);
+  strapi.log.info(`[translate] Repaired links, headings and placeholders in ${repaired} regional language versions`);
 }
 
 /** Machine translations made here get the reviewed wording (once; unpublished edits are left alone). */
