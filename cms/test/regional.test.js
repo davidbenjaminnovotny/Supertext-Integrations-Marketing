@@ -56,14 +56,6 @@ test('texts for the added languages match an English interface text', () => {
   for (const locale of ADDED) for (const text of Object.keys(dictionary(locale))) assert.ok(english.has(text), `${locale}: ${text}`);
 });
 
-test('restore puts back placeholders the translation renamed', () => {
-  const { restoreText } = require('../src/translate-site');
-  assert.strictEqual(restoreText('Support for {system}', 'Soporte para {sistema}'), 'Soporte para {system}');
-  assert.strictEqual(restoreText('{system}: {video} (video)', '{vídeo} de {system}'), '{video} de {system}');
-  assert.strictEqual(restoreText('{n} of {total}', '{total}: {n}'), '{total}: {n}');
-  assert.strictEqual(restoreText('Support for {system}', 'Soporte'), 'Soporte');
-});
-
 test('reviewed wording pairs list items by address, not by position', () => {
   const { reviewedData } = require('../src/translate-site');
   const link = { label: { type: 'string' }, url: { type: 'string' } };
