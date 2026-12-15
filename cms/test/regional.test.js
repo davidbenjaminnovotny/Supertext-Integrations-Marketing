@@ -56,6 +56,23 @@ test('texts for the added languages match an English interface text', () => {
   for (const locale of ADDED) for (const text of Object.keys(dictionary(locale))) assert.ok(english.has(text), `${locale}: ${text}`);
 });
 
+test('restore puts back placeholders the translation renamed', () => {
+  const { restoreText } = require('../src/translate-site');
+  assert.strictEqual(restoreText('Support for {system}', 'Soporte para {sistema}'), 'Soporte para {system}');
+  assert.strictEqual(restoreText('{system}: {video} (video)', '{vídeo} de {system}'), '{video} de {system}');
+  assert.strictEqual(restoreText('{n} of {total}', '{total}: {n}'), '{total}: {n}');
+  assert.strictEqual(restoreText('Support for {system}', 'Soporte'), 'Soporte');
+});
+
+test('the repair notices a changed text in a whole document', () => {
+  const { restore, unchanged } = require('../src/translate-site');
+  const english = { documentId: 'a', locale: 'en', body: 'The [SDKs](/en/sdk)' };
+  const broken = { documentId: 'a', locale: 'fi', body: '[SDK:t] (/en/sdk)' };
+  const right = { documentId: 'a', locale: 'fi', body: '[SDK:t](/en/sdk)' };
+  assert.strictEqual(unchanged(restore(english, broken), broken), false);
+  assert.strictEqual(unchanged(restore(english, right), right), true);
+});
+
 test('restore joins links the translation broke with a space', () => {
   const { restoreText } = require('../src/translate-site');
   assert.strictEqual(restoreText('Use the [SDKs](/en/sdk).', 'Käytä [SDK:ta] (/en/sdk).'), 'Käytä [SDK:ta](/en/sdk).');

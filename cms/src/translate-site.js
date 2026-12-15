@@ -115,7 +115,23 @@ function joinLinks(source, target) {
     .replace(/\]\(([^)\s]+)[ \t\u00a0]+([?#][^)\s]+)\)/g, ']($1$2)');
 }
 
-/** Code blocks, inline code, link targets and heading levels come back from the English text. */
+/**
+ * Placeholders ({system}, {n}) the translation renamed ({sistema}) get their English name back:
+ * with one unknown and one missing it is clear which, with more they are taken in order. A text
+ * that lost a placeholder altogether stays as it is (the website then shows the English text).
+ */
+function restorePlaceholders(source, target) {
+  const original = source.match(/\{\w+\}/g);
+  if (!original) return target;
+  const pattern = /\{[^{}\n]{1,40}\}/g;
+  const found = target.match(pattern) || [];
+  const missing = original.filter((name) => !found.includes(name));
+  const unknown = found.filter((name) => !original.includes(name));
+  if (!missing.length || missing.length !== unknown.length) return target;
+  return target.replace(pattern, (name) => (original.includes(name) ? name : missing.shift()));
+}
+
+/** Code, link targets, heading levels and placeholders come back from the English text. */
 function restoreText(source, target) {
   let text = restoreMatches(source, target, /```[\s\S]*?```/g);
   text = restoreMatches(source, text, /`[^`\n]+`/g);
@@ -123,6 +139,7 @@ function restoreText(source, target) {
   text = restoreMatches(source, text, /\]\([^)\s]+\)/g);
   text = restoreLinkTargets(source, text);
   text = restoreHeadings(source, text);
+  text = restorePlaceholders(source, text);
   return text;
 }
 
@@ -341,18 +358,22 @@ async function refreshRegional(store, state, save) {
 
 // Bump to run repairRegional() once more after changing what restore() puts back.
 // 1: link targets the translation changed, heading levels (November 2026).
-// 3: links broken by a space, `[text] (/address)` (December 2026; 2 was undone).
-const REPAIR_VERSION = 3;
+// 4: links broken by a space, `[text] (/address)`, and renamed placeholders (December 2026; 2 and
+//    3 changed nothing, because the comparison below only saw the document's id).
+const REPAIR_VERSION = 4;
+
+/** Whether restore() changed nothing. Not through toData(): it reduces a document to its id. */
+const unchanged = (fixed, target) => JSON.stringify(fixed) === JSON.stringify(target);
 
 /**
- * Puts back what restore() restores (code, link targets, heading levels) in the regional variants'
+ * Puts back what restore() restores (code, link targets, heading levels, placeholders) in the regional variants'
  * versions made before it did: machine translations had translated link targets into addresses
  * that don't exist. Once per REPAIR_VERSION (store key regionalRepair); a version an editor is
  * working on (unpublished changes) is left alone.
  */
 async function repairRegional(strapi, store) {
   if ((await store.get({ key: 'regionalRepair' })) === REPAIR_VERSION) return;
-  let repaired = 0;
+  const repaired = {};
   for (const uid of TYPES) {
     if (uid === 'api::article.article') continue;
     const model = strapi.contentType(uid);
@@ -368,7 +389,7 @@ async function repairRegional(strapi, store) {
           const live = await documents.findOne({ documentId, locale, status: 'published', fields: ['updatedAt'] });
           if (live && new Date(target.updatedAt) - new Date(live.updatedAt) > 1000) continue;
           const fixed = restore(source, target);
-          if (JSON.stringify(toData(fixed)) === JSON.stringify(toData(target))) continue;
+          if (unchanged(fixed, target)) continue;
           const data = {};
           for (const [name, attribute] of Object.entries(model.attributes)) {
             if (SKIP.has(name) || attribute.type === 'relation') continue;
@@ -378,7 +399,7 @@ async function repairRegional(strapi, store) {
           linkRelations(strapi, model.attributes, source, data, locale);
           await documents.update({ documentId, locale, data });
           if (live) await documents.publish({ documentId, locale });
-          repaired++;
+          repaired[uid.split('.').pop()] = (repaired[uid.split('.').pop()] || 0) + 1;
         } catch (error) {
           strapi.log.warn(`[translate] Repair ${uid} ${documentId} ${locale}: ${error.message}`);
         }
@@ -386,7 +407,7 @@ async function repairRegional(strapi, store) {
     }
   }
   await store.set({ key: 'regionalRepair', value: REPAIR_VERSION });
-  strapi.log.info(`[translate] Repaired links and headings in ${repaired} regional language versions`);
+  strapi.log.info(`[translate] Repaired links, headings and placeholders in regional language versions: ${JSON.stringify(repaired)}`);
 }
 
 /** Machine translations made here get the reviewed wording (once; unpublished edits are left alone). */
@@ -470,4 +491,4 @@ async function translateSite(strapi) {
   await reviewTranslations(strapi, state, save);
 }
 
-module.exports = { TARGETS, ENGLISH_ONLY_PAGES, INTERFACE_TARGETS, populateAll, linkRelations, toData, translateSite, restore, restoreText, reviewedData, applyReviewed, dictionary };
+module.exports = { TARGETS, ENGLISH_ONLY_PAGES, INTERFACE_TARGETS, populateAll, linkRelations, toData, translateSite, restore, unchanged, restoreText, reviewedData, applyReviewed, dictionary };
