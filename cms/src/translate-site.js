@@ -104,10 +104,22 @@ function restoreHeadings(source, target) {
   return restoreMatches(source, target, pattern);
 }
 
+/**
+ * A space the translation put into a Markdown link breaks it: `[SDK] (/en/sdk)` and
+ * `[more](/en/integrations ?category=cms)` are joined again. Only where English has links too.
+ */
+function joinLinks(source, target) {
+  if (!source.match(LINK)) return target;
+  return target
+    .replace(/\][ \t\u00a0]+\((?=(?:\/|https?:\/\/|mailto:|#)[^)\n]*\))/g, '](')
+    .replace(/\]\(([^)\s]+)[ \t\u00a0]+([?#][^)\s]+)\)/g, ']($1$2)');
+}
+
 /** Code blocks, inline code, link targets and heading levels come back from the English text. */
 function restoreText(source, target) {
   let text = restoreMatches(source, target, /```[\s\S]*?```/g);
   text = restoreMatches(source, text, /`[^`\n]+`/g);
+  text = joinLinks(source, text);
   text = restoreMatches(source, text, /\]\([^)\s]+\)/g);
   text = restoreLinkTargets(source, text);
   text = restoreHeadings(source, text);
@@ -329,7 +341,8 @@ async function refreshRegional(store, state, save) {
 
 // Bump to run repairRegional() once more after changing what restore() puts back.
 // 1: link targets the translation changed, heading levels (November 2026).
-const REPAIR_VERSION = 1;
+// 3: links broken by a space, `[text] (/address)` (December 2026; 2 was undone).
+const REPAIR_VERSION = 3;
 
 /**
  * Puts back what restore() restores (code, link targets, heading levels) in the regional variants'

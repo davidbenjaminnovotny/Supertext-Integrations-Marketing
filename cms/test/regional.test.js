@@ -8,8 +8,8 @@ const { dictionary } = require('../src/translate-site');
 const REGIONAL = ['de-DE', 'de-AT', 'fr-FR', 'gsw-u-sd-chzh', 'gsw-u-sd-chbe'];
 const marks = (text) => (text.match(/\{\w+\}|\]\([^)\s]+\)|https?:\/\/[^\s)"']+|`[^`\n]+`/g) || []).sort();
 
-// Languages added from December 2026: only the few texts the machine translation left in English.
-const ADDED = ['bg', 'cs', 'da', 'el', 'es'];
+// Languages added from December 2026: only the few texts the machine translation left in English or mixed up.
+const ADDED = ['bg', 'cs', 'da', 'el', 'es', 'fi'];
 
 test('every regional variant has reviewed wording', () => {
   for (const locale of REGIONAL) assert.ok(Object.keys(dictionary(locale) || {}).length > 100, locale);
@@ -54,6 +54,13 @@ test('restore puts back link targets the translation changed, and heading levels
 test('texts for the added languages match an English interface text', () => {
   const english = new Set(Object.values(require('../src/seed/interface-texts.json')));
   for (const locale of ADDED) for (const text of Object.keys(dictionary(locale))) assert.ok(english.has(text), `${locale}: ${text}`);
+});
+
+test('restore joins links the translation broke with a space', () => {
+  const { restoreText } = require('../src/translate-site');
+  assert.strictEqual(restoreText('Use the [SDKs](/en/sdk).', 'Käytä [SDK:ta] (/en/sdk).'), 'Käytä [SDK:ta](/en/sdk).');
+  assert.strictEqual(restoreText('[more](/en/integrations?category=cms)', '[plus](/fr/integrations ?category=cms)'), '[plus](/en/integrations?category=cms)');
+  assert.strictEqual(restoreText('Plain [link](/en/sdk)', 'Teksti [1] (katso) [linkki](/en/sdk)'), 'Teksti [1] (katso) [linkki](/en/sdk)');
 });
 
 test('reviewed wording pairs list items by address, not by position', () => {

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Links in translated texts that showed as `[text] (/address)` work again (ten places in Finnish, Czech, Greek and French (France)); the background translation now joins such links itself. Finnish: the category names *E-commerce*, *Email marketing*, *Design files* and *Documentation and office* were mixed up.
 - New language: Finnish `/fi/`, machine-translated from English (news shows the English articles). Dates and numbers in Finnish formats, og:locale `fi_FI`.
 - Interface texts that stayed English in Spanish, Czech, Bulgarian and Danish (for example *Support for TYPO3* and the titles of the XLIFF pages) are translated. The machine translation had left them in English; they now have their own wording (`cms/src/seed/translations/`).
 - SEO: shorter search titles where they had more than 70 characters: the Spanish FAQ page (`2026-12-short-page-titles-es`), the French article on the website speed-up (`2026-12-website-speed-title-fr`), and two title patterns in Greek.
