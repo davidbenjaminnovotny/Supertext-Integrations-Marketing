@@ -337,7 +337,7 @@ const EXTRA_QUESTIONS = {
     {
       question: 'Are the page addresses (slugs) translated?',
       answer:
-        "The first time the app translates an item into a language, it also translates its address (`/de-ch/about-us` → `/de-ch/ueber-uns`), if *Translate the addresses (URLs) the first time* is on under Settings → Translation. Webflow only applies translated page slugs with the Localize Advanced or Enterprise add-on, and never for the home page. CMS items get a translated slug when the app adds their version for a locale.",
+        "The first time the app translates an item into a language, it also translates its address (`example.com/de-ch/about-us` → `example.com/de-ch/ueber-uns`), if *Translate the addresses (URLs) the first time* is on under Settings → Translation. Webflow only applies translated page slugs with the Localize Advanced or Enterprise add-on, and never for the home page. CMS items get a translated slug when the app adds their version for a locale.",
     },
     {
       question: 'What happens to translations I made by hand in Webflow?',
@@ -2148,6 +2148,60 @@ async function shortNewsTitles(strapi, uid = 'api::article.article', table = SHO
 }
 
 /**
+ * The Webflow texts' example `/de-ch/about-us` → `/de-ch/ueber-uns` starts with one of this site's
+ * language prefixes, so Google tried it here and reported two 404s (December 2026). The examples now
+ * carry example.com, in the integrations' FAQ answers and in article text, every language, with or
+ * without backticks. Versions with unpublished edits are left alone.
+ */
+const neutralDeChPaths = (text) =>
+  typeof text === 'string' ? text.replace(/(?<![\w.])\/de-ch\/(about-us|ueber-uns)\b/g, 'example.com/de-ch/$1') : text;
+
+async function neutralDeChExamplePaths(strapi) {
+  const locales = (await strapi.plugin('i18n').service('locales').find()).map((l) => l.code);
+  const unedited = async (docs, documentId, locale, draft) => {
+    const live = await docs.findOne({ documentId, locale, status: 'published', fields: ['updatedAt'] });
+    return live && new Date(draft.updatedAt) - new Date(live.updatedAt) <= 1000;
+  };
+  let changed = 0;
+  const articles = strapi.documents('api::article.article');
+  for (const locale of locales) {
+    for (const doc of await articles.findMany({ locale, status: 'draft', fields: ['body', 'updatedAt'], limit: 500 })) {
+      const body = neutralDeChPaths(doc.body);
+      if (!body || body === doc.body || !(await unedited(articles, doc.documentId, locale, doc))) continue;
+      await articles.update({ documentId: doc.documentId, locale, data: { body } });
+      await articles.publish({ documentId: doc.documentId, locale });
+      changed++;
+    }
+  }
+  const zone = strapi.contentType(INTEGRATION).attributes.blocks.components;
+  const populate = { blocks: { on: Object.fromEntries(zone.map((uid) => [uid, { populate: '*' }])) } };
+  const integrations = strapi.documents(INTEGRATION);
+  for (const locale of locales) {
+    for (const draft of await integrations.findMany({ locale, status: 'draft', populate, limit: 500 })) {
+      let touched = false;
+      const blocks = stripIds(mediaToIds(draft.blocks || [])).map((b) => {
+        if (b.__component !== 'blocks.faq') return b;
+        return {
+          ...b,
+          items: (b.items || []).map((item) => {
+            const answer = neutralDeChPaths(item.answer);
+            if (answer === item.answer) return item;
+            touched = true;
+            return { ...item, answer };
+          }),
+        };
+      });
+      if (!touched || !(await unedited(integrations, draft.documentId, locale, draft))) continue;
+      await integrations.update({ documentId: draft.documentId, locale, data: { blocks } });
+      await integrations.publish({ documentId: draft.documentId, locale });
+      changed++;
+    }
+  }
+  strapi.log.info(`[setup] /de-ch/ example paths on example.com in ${changed} versions`);
+  return true;
+}
+
+/**
  * Example paths in article text (`/about-us` → `/de/ueber-uns`) looked like addresses of this site:
  * Google picked them out of the page's script data and reported them as 404s. They now carry a
  * neutral domain (example.com). Every article, every language; versions with unpublished edits
@@ -2696,6 +2750,7 @@ const UPDATES = [
         ['Do you want to know how fast your own multilingual website is?', 'Do you want to improve your own multilingual website?'],
       ]),
   },
+  { id: '2026-12-neutral-de-ch-example-paths', run: neutralDeChExamplePaths },
   { id: '2026-12-go-live-check-cards', run: (strapi) => goLiveCheckCards(strapi, { Technical: [TECHNICAL_V1, TECHNICAL_V2], SEO: SEO_V1 }) },
   // Kentico and Drupal (API v2) use platform.supertext.com's accounts and workspace keys, not supertext.com → Integrations → API.
   { id: '2026-12-platform-key-links', run: (strapi) => replaceInArticle(strapi, 'webflow-kentico-drupal', [[
@@ -2946,4 +3001,4 @@ async function runContentUpdates(strapi) {
   }
 }
 
-module.exports = { runContentUpdates, integrationFaq, articleCovers, integrationLogos, goLiveCheckCards };
+module.exports = { neutralDeChPaths, runContentUpdates, integrationFaq, articleCovers, integrationLogos, goLiveCheckCards };

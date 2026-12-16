@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The Webflow FAQ and news article write their example addresses as `example.com/de-ch/about-us` → `example.com/de-ch/ueber-uns` (Google took the bare `/de-ch/…` paths for pages of this site and reported them as not found).
 - Links in translated texts that showed as `[text] (/address)` work again (nine places in Finnish, Czech, Greek and French (France)); the background translation now joins such links itself, and puts back placeholders it renamed (`{system}` → `{sistema}`). The repair of existing translations works again: since December it had compared only the entries' ids and changed nothing. Finnish: the category names *E-commerce*, *Email marketing*, *Design files* and *Documentation and office* were mixed up.
 - New language: Finnish `/fi/`, machine-translated from English (news shows the English articles). Dates and numbers in Finnish formats, og:locale `fi_FI`.
 - Interface texts that stayed English in Spanish, Czech, Bulgarian and Danish (for example *Support for TYPO3* and the titles of the XLIFF pages) are translated. The machine translation had left them in English or renamed their placeholders; they now have their own wording (`cms/src/seed/translations/`).

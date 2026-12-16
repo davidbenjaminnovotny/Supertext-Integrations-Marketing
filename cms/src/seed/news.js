@@ -45,7 +45,7 @@ Three new integrations join the list this month. One is a website builder that m
 
 - **What it translates:** static pages (texts, form fields, SEO and Open Graph texts), components and CMS items, one at a time or up to 50 in one go.
 - **Your primary locale never changes.** Translations go into the secondary locales; CMS items stay drafts until you publish them, unless you choose to publish them right away. The app never publishes your whole site.
-- **Structure stays intact:** formatting, links and embeds are kept, and the first translation of an item also translates its address (\`/de-ch/about-us\` → \`/de-ch/ueber-uns\`).
+- **Structure stays intact:** formatting, links and embeds are kept, and the first translation of an item also translates its address (\`example.com/de-ch/about-us\` → \`example.com/de-ch/ueber-uns\`).
 - **Translation files:** export pages, components and CMS items as [XLIFF or HTML](/en/integrations/webflow/files) for your agency or CAT tool, and import the translations.
 
 The Webflow app is **in development**: we are testing it on real Webflow sites now. Until it is listed in the Webflow App Marketplace, we invite you to try it. Write to us through the [support page](/en/support?platform=webflow).
