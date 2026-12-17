@@ -8,6 +8,7 @@ import Blocks from '@/components/Blocks';
 import { DEMOS } from '@/components/demos';
 import DetailHero from '@/components/DetailHero';
 import Facts from '@/components/Facts';
+import { Icon } from '@/components/Icons';
 import Markdown from '@/components/Markdown';
 import IntegrationCard from '@/components/IntegrationCard';
 import NewsCard, { articleSystems } from '@/components/NewsCard';
@@ -255,11 +256,13 @@ export default async function IntegrationPage({ params }) {
 
       {news.length > 0 && (
         <section className="section" id="news">
-          <h2>{format(t, 'integrationNews', system)}</h2>
+          <div className="section-head">
+            <h2>{format(t, 'integrationNews', system)}</h2>
+            <Link className="arrow-link" href={`/${locale}/news`}>{t.newsAll}<Icon name="arrow" /></Link>
+          </div>
           <div className="news-grid">
             {news.map((a) => <NewsCard key={a.slug} article={a} locale={locale} t={t} systems={systems} />)}
           </div>
-          <p className="after-list"><Link href={`/${locale}/news`} className="text-link">{t.allNewsLink}</Link></p>
         </section>
       )}
 
