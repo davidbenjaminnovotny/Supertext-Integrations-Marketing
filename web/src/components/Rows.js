@@ -1,11 +1,5 @@
 import Markdown from './Markdown';
-
-/** Takes "**Name**: text" or "Name: text" apart; without a short name in front everything is the text. */
-export function nameAndText(source) {
-  const [, name, text] = /^(?:\*\*)?([^*.:]{2,60}?)(?:\*\*:|:\*\*|:)\s+(\S[\s\S]*)$/.exec(source) || [];
-  // A lower case start is the rest of a sentence, not the explanation of a name.
-  return name && (source.startsWith('**') || text[0] !== text[0].toLowerCase()) ? { name, text } : { text: source };
-}
+import { nameAndText } from '@/lib/rich-text';
 
 /** A list in two columns: a short name and what it means. Points without a name span both. */
 export default function Rows({ items, locale }) {

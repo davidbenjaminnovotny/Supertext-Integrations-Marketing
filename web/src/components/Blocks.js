@@ -5,7 +5,7 @@ import UseCase from './blocks/UseCase';
 import ComparisonTable from './blocks/ComparisonTable';
 import Faq from './blocks/Faq';
 import CtaBand from './blocks/CtaBand';
-import RichText, { sections } from './blocks/RichText';
+import RichText from './blocks/RichText';
 import Markdown from './Markdown';
 import Notice from './blocks/Notice';
 import LogoStrip from './blocks/LogoStrip';
@@ -17,6 +17,7 @@ import Roadmap from './blocks/Roadmap';
 import Statistics from './blocks/Statistics';
 import { heroLogos } from '@/lib/hub';
 import { format } from '@/lib/i18n';
+import { sections } from '@/lib/rich-text';
 import { getIntegrations, mediaUrl } from '@/lib/strapi';
 
 // Client components get only the strings they use: everything passed to them is sent to the browser.
