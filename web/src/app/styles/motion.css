@@ -3,9 +3,16 @@
 @keyframes bob { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
 @keyframes wire { to { transform: translateX(-20px); } }
 @media (prefers-reduced-motion: no-preference) {
+  /* Statistics: bars grow once when they scroll into view (Reveal.js), a few milliseconds apart. */
+  .stats-bar .bar { transform-origin: bottom; transition: transform 900ms var(--ease-out) calc(min(var(--i, 0), 18) * 50ms); }
+  .stats-hbars .fill { transform-origin: left; transition: transform 900ms var(--ease-out) calc(min(var(--i, 0), 12) * 60ms); }
   .hero-lines path:not(.still) { animation: dash 2.4s linear infinite; }
   .hero-tile { animation: bob 6s ease-in-out var(--delay) infinite alternate; }
   .wire::before { animation: wire 2.4s linear infinite; }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-reveal='pending'] .stats-bar .bar { transform: scaleY(0); }
+  [data-reveal='pending'] .stats-hbars .fill { transform: scaleX(0); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

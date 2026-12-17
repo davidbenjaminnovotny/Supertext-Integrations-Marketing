@@ -128,7 +128,7 @@ export default async function Roadmap({ hero, block, integrations, locale, t }) 
               {requestable.map(({ name, list }) => (
                 <div key={name} className="request-group" data-group="">
                   <h3>{t[`category_${name}`]}</h3>
-                  <ul>
+                  <ul className="link-list">
                     {list.map((item) => (
                       <li key={item.slug} id={item.slug} data-search={`${category(item)} ${item.searchTerms || ''}`}>
                         <Link href={integrationHref(item, locale)}>{item.system}</Link>

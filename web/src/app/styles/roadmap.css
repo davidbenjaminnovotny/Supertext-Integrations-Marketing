@@ -23,10 +23,10 @@
 .request-group { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 16px 0; border-top: 1px solid var(--line); }
 .request-group:last-child { border-bottom: 1px solid var(--line); }
 .request-group h3 { padding-top: 3px; color: var(--muted); font-size: 15px; line-height: 1.4; }
-.request-group ul { display: flex; flex-wrap: wrap; gap: 6px 22px; }
-.request-group li { margin: 2px 0; }
-.request-group a { display: block; border-bottom: 1px solid #00323033; line-height: 1.5; text-decoration: none; transition: border-color .2s, color .2s; }
-.request-group a:hover { border-color: var(--link); color: var(--link); }
+.link-list { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.link-list li { margin: 2px 0; }
+.link-list a { display: block; border-bottom: 1px solid #00323033; line-height: 1.5; text-decoration: none; transition: border-color .2s, color .2s; }
+.link-list a:hover { border-color: var(--link); color: var(--link); }
 .request-group li:has(small) { display: flex; gap: 6px; }
 .request-group small { color: var(--muted); font-size: 13px; }
 @media (max-width: 1240px) { .track { gap: 28px; } .track time { display: none; } }
