@@ -73,7 +73,8 @@
 .app-card .mark, .track .mark { box-shadow: inset 0 0 0 1px var(--hairline); }
 .app-card > div { flex: 1; min-width: 0; }
 .app-card h2, .app-card h3 { font: 400 14px/1.35 var(--font-body); letter-spacing: .2px; color: var(--text); overflow-wrap: break-word; }
-.app-card p { margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); }
+.app-card p { margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; color: var(--muted); }
+.app-card p:lang(de), .track p:lang(de) { hyphens: auto; }
 .app-card a { text-decoration: none; }
 .app-card a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
 .app-card a:focus-visible { outline: 0; }

@@ -13,7 +13,7 @@
 .track h3 a { text-decoration: none; }
 .track h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .track li :is(p, time) { color: var(--muted); font-size: 14px; }
-.track li p { line-height: 1.773; }
+.track li p { line-height: 1.773; overflow-wrap: break-word; }
 .track-request { padding: 8px 0 8px 10px; color: var(--link); font-size: 14px; text-decoration: none; }
 .track-request:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .track li:target, .request-group li:target { background: #78ffaf2e; }

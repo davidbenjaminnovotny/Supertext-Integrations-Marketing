@@ -59,7 +59,8 @@
   .extra-nav .external { margin-left: auto; width: 13px; color: #767b7a; }
   .site-menu .btn-login { justify-content: center; margin-top: 8px; border: 1px solid #00323066; }
   .menu-scrim { display: none; position: fixed; inset: 0; z-index: 45; background: #f7f5f399; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-  .menu-open .site-menu { transform: none; visibility: visible; }
+  /* Visible at once when it opens: the first link takes the focus. */
+  .menu-open .site-menu { transform: none; visibility: visible; transition: transform .25s var(--ease); }
   .menu-open .menu-scrim { display: block; }
   .menu-open { overflow: hidden; }
 }

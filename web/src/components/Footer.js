@@ -14,7 +14,7 @@ function WithLinks({ text }) {
 }
 
 const FooterLink = ({ link, locale }) =>
-  /^(tel|mailto):/.test(link.url) ? <a href={link.url}>{link.label}</a> : <CmsLink link={link} locale={locale} className="" />;
+  /^(tel|mailto):/.test(link.url) ? <a href={link.url}>{link.label}</a> : <CmsLink link={link} locale={locale} className="" prefetch={false} />;
 
 /**
  * The footer: one line with the links people look for, and under it, quieter, the language menu, the
