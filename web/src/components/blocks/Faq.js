@@ -2,12 +2,14 @@ import Link from 'next/link';
 import Markdown from '../Markdown';
 import Split from '../Split';
 
-/** Questions and answers; on an integration's page (`platform`) "Ask us" opens the form for it. */
+/** Questions and answers; an integration's page (`platform`) adds a line that opens the form for it. */
 export default function Faq({ block, locale, t, platform }) {
   return (
     <Split
       title={block.title}
-      text={<>{t.askElse} <Link className="text-link" href={`/${locale}/support${platform ? `?platform=${platform}` : ''}`}>{t.askUs}</Link>.</>}
+      text={platform && (
+        <>{t.askElse} <Link className="text-link" href={`/${locale}/support?platform=${platform}`}>{t.askUs}</Link>.</>
+      )}
     >
       <div className="faq">
         {(block.items || []).map((item, i) => (

@@ -14,18 +14,18 @@ function line([x, y]) {
 /**
  * The dark panel the start page and the roadmap open with: heading, one sentence and the search
  * (children), and up to ten logos around them that a line joins to it. `moving(item)`: whether dots
- * run along an item's line.
+ * run along an item's line. `places`: other positions and sizes for the logos.
  */
-export default function SearchHero({ title, text, logos, moving = () => true, wide, heading: Heading = 'h1', children }) {
-  const items = logos.slice(0, PLACES.length);
+export default function SearchHero({ title, text, logos, moving = () => true, wide, places = PLACES, heading: Heading = 'h1', children }) {
+  const items = logos.slice(0, places.length);
   return (
     <section className={`hub-hero${wide ? ' wide' : ''}`}>
       <svg className="hero-lines" viewBox="0 0 1000 340" preserveAspectRatio="none" aria-hidden="true">
-        {items.map((item, i) => <path key={item.slug} className={moving(item) ? undefined : 'still'} d={line(PLACES[i])} />)}
+        {items.map((item, i) => <path key={item.slug} className={moving(item) ? undefined : 'still'} d={line(places[i])} />)}
       </svg>
       <div aria-hidden="true">
         {items.map((item, i) => (
-          <div key={item.slug} className="hero-tile" style={{ left: `${PLACES[i][0]}%`, top: `${PLACES[i][1]}%`, '--z': `${PLACES[i][2]}px`, '--delay': `${-0.7 * i}s` }}>
+          <div key={item.slug} className="hero-tile" style={{ left: `${places[i][0]}%`, top: `${places[i][1]}%`, '--z': `${places[i][2]}px`, '--delay': `${-0.7 * i}s` }}>
             <Mark slug={item.slug} name={item.system} logo={item.logoUrl} />
           </div>
         ))}
