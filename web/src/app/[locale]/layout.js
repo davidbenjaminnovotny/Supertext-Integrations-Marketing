@@ -7,6 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PreviewListener from '@/components/PreviewListener';
 import { getGlobal, getNewsGaps } from '@/lib/strapi';
+import { siteNavigation } from '@/lib/navigation';
 import { LOCALES, isLocale, langTag } from '@/lib/i18n';
 import { JsonLd, ORG, SITE_URL, metaDescription, robotsFor, translatedBy } from '@/lib/seo';
 import '../globals.css';
@@ -56,6 +57,7 @@ export default async function LocaleLayout({ children, params }) {
   if (!isLocale(locale)) notFound();
   const [{ isEnabled: preview }, global, newsGaps] = await Promise.all([draftMode(), getGlobal(locale).catch(() => null), getNewsGaps().catch(() => ({}))]);
   const t = await getStrings(locale);
+  const navigation = siteNavigation(global?.navigation);
   const strapiOrigin = (process.env.STRAPI_PUBLIC_URL || process.env.STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
   return (
     <html lang={langTag(locale)} className={`${inter.variable} ${archivo.variable}`}>
@@ -85,9 +87,13 @@ export default async function LocaleLayout({ children, params }) {
           </div>
         )}
         <Announcement announcement={global?.announcement} locale={locale} />
-        <Header global={global} locale={locale} t={{ language: t.language, menu: t.menu, changeLanguage: t.changeLanguage, back: t.back }} newsGaps={newsGaps} />
-        <main>{children}</main>
-        <Footer global={global} locale={locale} t={t} newsGaps={newsGaps} />
+        <div className="app">
+          <Header global={global} navigation={navigation} locale={locale} t={t} />
+          <div className="page" data-behind-menu="">
+            <main>{children}</main>
+            <Footer global={global} navigation={navigation} locale={locale} t={t} newsGaps={newsGaps} />
+          </div>
+        </div>
       </body>
     </html>
   );

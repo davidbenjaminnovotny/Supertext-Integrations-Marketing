@@ -1,0 +1,13 @@
+/* Motion. Only transform, opacity and dashes move; everything here stands still with reduced motion. */
+@keyframes dash { to { stroke-dashoffset: -20; } }
+@keyframes bob { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+@keyframes wire { to { transform: translateX(-20px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-lines path:not(.still) { animation: dash 2.4s linear infinite; }
+  .hero-tile { animation: bob 6s ease-in-out var(--delay) infinite alternate; }
+  .wire::before { animation: wire 2.4s linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

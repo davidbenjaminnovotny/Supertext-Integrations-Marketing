@@ -1,7 +1,7 @@
 // supertext.com's own wording and addresses (lib/supertextMenu.js).
 import test from 'node:test';
 import assert from 'node:assert';
-import { localizeSupertextUrl, supertextFooter, supertextLocale, supertextMenu, hasSupertextWording } from '../src/lib/supertextMenu.js';
+import { localizeSupertextUrl, supertextFooter, supertextLocale, hasSupertextWording } from '../src/lib/supertextMenu.js';
 
 test('supertext.com locale per site language', () => {
   assert.deepStrictEqual(
@@ -20,10 +20,11 @@ test('supertext.com links in the reader’s language', () => {
   assert.strictEqual(localizeSupertextUrl('/en/pricing', 'fr-ch'), '/en/pricing');
 });
 
-test('menu and footer columns', () => {
-  assert.strictEqual(supertextMenu('fr-ch').main[1].label, 'Tarifs');
-  assert.strictEqual(supertextMenu('de-de').main[1].url, 'https://www.supertext.com/de-DE/abos');
+test('footer links and login label', () => {
   const footer = supertextFooter('it');
-  assert.deepStrictEqual(footer.columns.map((c) => c.label), ['Contatti', 'Note legali', 'Azienda']);
+  assert.deepStrictEqual(footer.main.map((l) => l.label), ['Colophon', 'Informativa sulla protezione dei dati', 'Contatti']);
+  assert.strictEqual(footer.main[2].url, 'https://www.supertext.com/it/contatto');
+  assert.ok(footer.more.some((l) => l.url === 'mailto:hello@supertext.com'));
   assert.strictEqual(footer.login, 'Accedi');
+  assert.strictEqual(supertextFooter('de-de').main[0].url, 'https://www.supertext.com/de-DE/impressum');
 });

@@ -26,7 +26,7 @@ for (const { code } of SITE_LANGUAGES) {
 const NAMES = Object.fromEntries(SITE_LANGUAGES.map((l) => [l.code, l.name]));
 
 /** Every site language as a link (families grouped), the current one marked with aria-current. */
-export function LanguageLinks({ locale, href }) {
+function LanguageLinks({ locale, href }) {
   const item = (code) => (
     <li key={code}>
       <a href={href(code)} lang={langTag(code)} hrefLang={langTag(code)} aria-current={code === locale ? 'true' : undefined}>
@@ -54,7 +54,7 @@ export function LanguageLinks({ locale, href }) {
  * `/<code>/…`: the current page in another language (no query string, see LanguageSwitcher); for an
  * article that language doesn't have, its news list (`newsGaps`, from getNewsGaps()).
  */
-export function useLanguageHref(newsGaps) {
+function useLanguageHref(newsGaps) {
   const rest = (usePathname() || '/').replace(LOCALE_PREFIX, '');
   return (code) => languagePath(code, rest, newsGaps);
 }
@@ -64,7 +64,7 @@ export function useLanguageHref(newsGaps) {
  * engines find every language version of the page in the HTML, and it works without JavaScript.
  * Each link goes to the same page in that language (an article's news list where it has no version); the list closes on Escape and on a click outside.
  */
-export default function LanguageSwitcher({ locale, label, icon, newsGaps }) {
+export default function LanguageSwitcher({ locale, label, newsGaps }) {
   const ref = useRef(null);
   // No query string: useSearchParams would keep the menu out of the server-rendered HTML.
   const href = useLanguageHref(newsGaps);
@@ -83,14 +83,7 @@ export default function LanguageSwitcher({ locale, label, icon, newsGaps }) {
   }, []);
   return (
     <details className="lang-switch" ref={ref}>
-      <summary className="lang-select" aria-label={`${label}: ${NAMES[locale] || locale}`}>
-        {icon && (
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <circle cx="7" cy="7" r="6" stroke="currentColor" strokeWidth="1.2" />
-            <ellipse cx="7" cy="7" rx="2.5" ry="6" stroke="currentColor" strokeWidth="1.2" />
-            <path d="M1 7h12" stroke="currentColor" strokeWidth="1.2" />
-          </svg>
-        )}
+      <summary aria-label={`${label}: ${NAMES[locale] || locale}`}>
         {NAMES[locale] || locale}
       </summary>
       <nav className="lang-panel" aria-label={label}>

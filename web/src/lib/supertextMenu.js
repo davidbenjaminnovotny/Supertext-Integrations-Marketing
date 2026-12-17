@@ -1,7 +1,7 @@
 /**
  * The wording and addresses of www.supertext.com (neo site, December 2026), so both sites say the
- * same: the hamburger menu, the footer's Contact, Legal and Company columns, the footer note, the
- * login label and supertext.com's localized paths. Texts are supertext.com's own (not machine
+ * same: the footer's legal, contact and company links, the footer note, the login
+ * label and supertext.com's localized paths. Texts are supertext.com's own (not machine
  * translations); update them here when supertext.com changes.
  *
  * supertext.com has English, Swiss German (/de-CH), German for Germany (/de-DE, same wording and
@@ -14,56 +14,35 @@ const BASE = 'https://www.supertext.com';
 
 const TEXTS = {
   en: {
-    promo: 'Supertext lets companies translate better, faster, cheaper and more securely. From 0 to 100% automated.',
-    promoLink: ['Learn more', '/enterprise'],
-    main: [['Translator', '#translator'], ['Pricing', '/subscriptions'], ['Enterprise', '/enterprise'], ['Contact', '/contact']],
-    side: [['Why Supertext?', '/why-supertext'], ['AI technology', '/technology'], ['Linguistic expertise', '/language-expertise'], ['About us', '/about-supertext'], ['Work at Supertext', '/work-at-supertext']],
     login: 'Log in',
-    footer: [
-      ['Contact', [['CH: +41 43 500 33 80', 'tel:+41435003380'], ['DE: +49 30 201 696 100', 'tel:+4930201696100'], ['hello@supertext.com', 'mailto:hello@supertext.com']]],
-      ['Legal', [['Legal notice', '/imprint'], ['T&Cs', '/neo/gtc'], ['Privacy policy', '/neo/privacy']]],
-      ['Company', [['About us', '/about-supertext'], ['Work at Supertext', '/work-at-supertext'], ['Contact', '/contact'], ['Register as a freelancer', 'https://supertext.com/services/en/startapplication']]],
-    ],
+    // Legal notice, privacy policy, contact
+    main: [['Legal notice', '/imprint'], ['Privacy policy', '/neo/privacy'], ['Contact', '/contact']],
+    // T&Cs, company, phone and email
+    more: [['T&Cs', '/neo/gtc'], ['About us', '/about-supertext'], ['Work at Supertext', '/work-at-supertext'], ['Register as a freelancer', 'https://supertext.com/services/en/startapplication'], ['CH: +41 43 500 33 80', 'tel:+41435003380'], ['DE: +49 30 201 696 100', 'tel:+4930201696100'], ['hello@supertext.com', 'mailto:hello@supertext.com']],
     note: 'Proudly built and hosted in Switzerland',
   },
   de: {
-    promo: 'Mit Supertext übersetzen Unternehmen besser, schneller, günstiger und sicherer. Von 0 % bis 100 % automatisiert.',
-    promoLink: ['Mehr erfahren', '/enterprise'],
-    main: [['Übersetzer', '#translator'], ['Preise', '/abos'], ['Für Unternehmen', '/enterprise'], ['Kontakt', '/kontakt']],
-    side: [['Warum Supertext?', '/warum-supertext'], ['KI-Technologie', '/technologie'], ['Sprachexpertise', '/sprachexpertise'], ['Über uns', '/ueber-supertext'], ['Arbeiten bei Supertext', '/arbeiten-bei-supertext']],
     login: 'Anmelden',
-    footer: [
-      ['Kontakt', [['CH: +41 43 500 33 80', 'tel:+41435003380'], ['DE: +49 30 201 696 100', 'tel:+4930201696100'], ['hello@supertext.com', 'mailto:hello@supertext.com']]],
-      ['Rechtliches', [['Impressum', '/impressum'], ['AGB', '/neo/agb'], ['Datenschutzerklärung', '/neo/datenschutz']]],
-      ['Unternehmen', [['Über uns', '/ueber-supertext'], ['Arbeiten bei Supertext', '/arbeiten-bei-supertext'], ['Kontakt', '/kontakt'], ['Als Freelancer:in registrieren', 'https://supertext.com/services/de/startapplication']]],
-    ],
+    // Legal notice, privacy policy, contact
+    main: [['Impressum', '/impressum'], ['Datenschutzerklärung', '/neo/datenschutz'], ['Kontakt', '/kontakt']],
+    // T&Cs, company, phone and email
+    more: [['AGB', '/neo/agb'], ['Über uns', '/ueber-supertext'], ['Arbeiten bei Supertext', '/arbeiten-bei-supertext'], ['Als Freelancer:in registrieren', 'https://supertext.com/services/de/startapplication'], ['CH: +41 43 500 33 80', 'tel:+41435003380'], ['DE: +49 30 201 696 100', 'tel:+4930201696100'], ['hello@supertext.com', 'mailto:hello@supertext.com']],
     note: 'Mit Stolz in der Schweiz entwickelt und gehostet',
   },
   fr: {
-    // supertext.com has "et et" here; the duplicate is left out.
-    promo: 'Avec Supertext, les entreprises obtiennent des traductions de meilleure qualité, et ce, de manière plus rapide, plus économique et plus sécurisée. Processus automatisés de 0% à 100%.',
-    promoLink: ['En savoir plus', '/enterprise'],
-    main: [['Traducteur', '#translator'], ['Tarifs', '/abonnements'], ['Pour les entreprises', '/enterprise'], ['Contact', '/contact']],
-    side: [['Pourquoi Supertext?', '/pourquoi-supertext'], ['Technologie IA', '/technologie'], ['Expertise linguistique', '/langue-expertise'], ['À propos de nous', '/a-propos-supertext'], ['Travailler chez Supertext', '/travailler-chez-supertext']],
     login: 'Se connecter',
-    footer: [
-      ['Contact', [['CH: +41 43 500 33 80', 'tel:+41435003380'], ['DE: +49 30 201 696 100', 'tel:+4930201696100'], ['hello@supertext.com', 'mailto:hello@supertext.com']]],
-      ['Informations juridiques', [['Mentions légales', '/mentions-legales'], ['CGV', '/neo/cgv'], ['Déclaration de protection des données', '/neo/confidentialite']]],
-      ['Entreprise', [['À propos de nous', '/a-propos-supertext'], ['Travailler chez Supertext', '/travailler-chez-supertext'], ['Contact', '/contact'], ['S’inscrire en tant que freelance', 'https://supertext.com/services/fr/startapplication']]],
-    ],
+    // Legal notice, privacy policy, contact
+    main: [['Mentions légales', '/mentions-legales'], ['Déclaration de protection des données', '/neo/confidentialite'], ['Contact', '/contact']],
+    // T&Cs, company, phone and email
+    more: [['CGV', '/neo/cgv'], ['À propos de nous', '/a-propos-supertext'], ['Travailler chez Supertext', '/travailler-chez-supertext'], ['S’inscrire en tant que freelance', 'https://supertext.com/services/fr/startapplication'], ['CH: +41 43 500 33 80', 'tel:+41435003380'], ['DE: +49 30 201 696 100', 'tel:+4930201696100'], ['hello@supertext.com', 'mailto:hello@supertext.com']],
     note: 'Fièrement développé et hébergé en Suisse',
   },
   it: {
-    promo: 'Supertext offre alle aziende traduzioni migliori, più rapide, più convenienti e più sicure. Il tutto automatizzato dallo 0 al 100%.',
-    promoLink: ['Scopri di più', '/enterprise'],
-    main: [['Traduttore', '#translator'], ['Prezzi', '/abbonamenti'], ['Per le aziende', '/enterprise'], ['Contatti', '/contatto']],
-    side: [['Perché Supertext?', '/perche-supertext'], ['Tecnologia IA', '/tecnologia'], ['Competenze linguistiche', '/linguaggio-esperti'], ['Chi siamo', '/supertext-sul-web'], ['Lavora da Supertext', '/lavorare-da-supertext']],
     login: 'Accedi',
-    footer: [
-      ['Contatti', [['CH: +41 43 500 33 80', 'tel:+41435003380'], ['DE: +49 30 201 696 100', 'tel:+4930201696100'], ['hello@supertext.com', 'mailto:hello@supertext.com']]],
-      ['Note legali', [['Colophon', '/imprint'], ['CGC', '/neo/cg'], ['Informativa sulla protezione dei dati', '/neo/privacy']]],
-      ['Azienda', [['Chi siamo', '/supertext-sul-web'], ['Lavora da Supertext', '/lavorare-da-supertext'], ['Contatti', '/contatto'], ['Registrati come freelance', 'https://supertext.com/services/it/startapplication']]],
-    ],
+    // Legal notice, privacy policy, contact
+    main: [['Colophon', '/imprint'], ['Informativa sulla protezione dei dati', '/neo/privacy'], ['Contatti', '/contatto']],
+    // T&Cs, company, phone and email
+    more: [['CGC', '/neo/cg'], ['Chi siamo', '/supertext-sul-web'], ['Lavora da Supertext', '/lavorare-da-supertext'], ['Registrati come freelance', 'https://supertext.com/services/it/startapplication'], ['CH: +41 43 500 33 80', 'tel:+41435003380'], ['DE: +49 30 201 696 100', 'tel:+4930201696100'], ['hello@supertext.com', 'mailto:hello@supertext.com']],
     note: 'Sviluppo e hosting 100% svizzeri',
   },
 };
@@ -111,21 +90,13 @@ export function localizeSupertextUrl(url, locale) {
   return `${BASE}/${supertextLocale(locale)}/${path}${m[2] || ''}`;
 }
 
-export function supertextMenu(locale) {
-  const m = texts(locale);
-  return {
-    promo: m.promo,
-    promoLink: link(m.promoLink, locale),
-    main: m.main.map((l) => link(l, locale)),
-    side: m.side.map((l) => link(l, locale)),
-  };
-}
-
-/** The footer's Contact, Legal and Company columns, the footer note and the login label. */
+/** supertext.com's links in the footer, the footer note and the login label. */
 export function supertextFooter(locale) {
   const m = texts(locale);
   return {
-    columns: m.footer.map(([label, links]) => ({ label, links: links.map((l) => link(l, locale)) })),
+    home: `${BASE}/${supertextLocale(locale)}`,
+    main: m.main.map((l) => link(l, locale)),
+    more: m.more.map((l) => link(l, locale)),
     note: m.note,
     login: m.login,
   };
