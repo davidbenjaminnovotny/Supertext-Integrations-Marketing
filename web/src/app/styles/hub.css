@@ -17,6 +17,8 @@
 .search-field > svg { width: 17px; flex: none; color: var(--muted); }
 .search-field input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 15px; color: inherit; }
 .search-field input::placeholder { color: var(--muted); opacity: 1; }
+/* Safari on phones zooms into fields with smaller text */
+@media (pointer: coarse) { .search-field input { font-size: 16px; } }
 .search-clear { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); transition: background .2s, color .2s; }
 .search-clear:hover { background: var(--paper); color: var(--ink); }
 .search-clear svg { width: 16px; }
