@@ -45,7 +45,7 @@ export const PostMeta = ({ article, locale, t }) => (
 export default function NewsCard({ article, locale, t, systems = [], lead, first, wide, heading: Heading = 'h3' }) {
   const title = <Heading><Link href={articleHref(locale, article.slug)}>{article.title}</Link></Heading>;
   const meta = <PostMeta article={article} locale={locale} t={t} />;
-  const sizes = lead ? '(max-width: 1000px) 100vw, 810px' : `(max-width: 640px) 100vw, (max-width: 1000px) 50vw, ${wide ? 670 : 440}px`;
+  const sizes = lead ? '(max-width: 1240px) 100vw, 810px' : `(max-width: 640px) 100vw, (max-width: 1000px) 50vw, ${wide ? 670 : 440}px`;
   const picture = <div className="post-image" aria-hidden="true"><Cover article={article} systems={systems} sizes={sizes} first={first || lead} /></div>;
   if (lead) {
     return (

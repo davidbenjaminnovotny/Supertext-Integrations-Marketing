@@ -66,6 +66,7 @@
 
 /* A section over the whole width */
 .section { padding: var(--section) 8px 0; }
+.section.untitled { padding-top: 40px; }
 .section-head:has(> p) { display: block; }
 .section-head p { max-width: 44em; margin-top: 8px; color: var(--text); text-wrap: pretty; }
 .box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 24px; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
@@ -90,7 +91,8 @@
 }
 @media (max-width: 640px) {
   .detail-hero-image { aspect-ratio: auto; height: 270px; margin-top: 28px; overflow: hidden; border-radius: 12px 0 0; }
-  .detail-hero-image img { inset: auto 0 -20px auto; width: 680px; border-radius: 0; }
+  /* The screenshot's top left corner (its window bar and first fields), not a slice of its middle. */
+  .detail-hero-image img { inset: 20px auto auto 20px; width: 640px; border-radius: 10px 0 0; }
   .facts, .videos { grid-template-columns: minmax(0, 1fr); }
   .strapi-demo { grid-template-columns: minmax(0, 1fr); }
   .strapi-box { padding: 16px; }

@@ -103,7 +103,8 @@ export default function PlanCards({ block, integrations, locale, t }) {
   const hasAnnual = plans.some((p) => p.priceAnnual !== null && p.priceAnnual !== undefined && Number(p.priceAnnual) !== Number(p.priceMonthly));
   const platforms = integrations.filter((i) => (!i.stage || i.stage === 'live') && !IN_SUBSCRIPTION.has(i.slug)).map(({ slug, system }) => ({ slug, system }));
   return (
-    <section className="section">
+    // Without a heading (the plans right under the opening) the section's large top space is a hole.
+    <section className={block.title ? 'section' : 'section untitled'}>
       <SectionHead title={block.title} subtitle={block.subtitle} />
       {block.showBillingToggle !== false && hasAnnual && (
         <div className="toggle" role="group">

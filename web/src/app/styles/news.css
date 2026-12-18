@@ -61,7 +61,14 @@ ul.news-grid > li:nth-child(-n + 2) :is(h2, h3) { font-size: 24px; line-height: 
 .arrow-link svg { width: 18px; transition: transform .2s var(--ease); }
 .arrow-link:hover svg { transform: translateX(4px); }
 
-@media (max-width: 1240px) { .article-hero > div { padding-left: 36px; } }
+@media (max-width: 1240px) {
+  .article-hero > div { padding-left: 36px; }
+  /* The lead article above its picture, the picture at the shape of the others: side by side the
+     picture is cut to a narrow strip. */
+  .news-lead { grid-template-columns: minmax(0, 1fr); }
+  .news-lead .post-image { aspect-ratio: 2 / 1; }
+  .news-lead > div:last-child { padding: 32px 36px 36px; }
+}
 @media (max-width: 1000px) {
   .news-lead, .article-hero { grid-template-columns: minmax(0, 1fr); }
   .news-lead > div:last-child { padding: 28px; }
@@ -71,12 +78,12 @@ ul.news-grid > li:nth-child(-n + 2) :is(h2, h3) { font-size: 24px; line-height: 
   .article-hero .back-link { margin-bottom: 32px; }
   .article-hero figure { margin: 28px; }
   .article-body .code { margin-inline: 0; }
-  .section:has(.news-grid) { padding-inline: 8px; }
+  .section:has(.news-grid) { padding-inline: 4px; }
 }
 @media (max-width: 640px) {
   .news-head { display: block; }
   .pills { flex-wrap: nowrap; margin: 14px -8px 0; padding: 0 8px; overflow-x: auto; }
-  .pills a { flex: none; padding: 6px 9px; font-size: 14px; }
+  .pills a { flex: none; min-height: 44px; padding: 6px 12px; font-size: 14px; }
   .news-lead h2, .news-lead h3 { font-size: 24px; }
   .news-grid { gap: 36px 0; margin-top: 36px; }
   .news-grid > *, ul.news-grid > li:nth-child(-n + 2) { grid-column: span 6; }
