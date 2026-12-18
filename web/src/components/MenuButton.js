@@ -2,45 +2,63 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { Icon } from './Icons';
 
 /**
- * Small screens: the round button that opens the menu as a drawer (styles/shell.css, `.menu-open` on
- * <body>). Everything behind the drawer is inert while it is open; Escape, a click beside it, a link
- * in it and a wider window close it.
+ * Small screens: the menu button in the top bar, as on supertext.com. It opens the menu below the
+ * bar over the whole screen (styles/shell.css, `.menu-open` on <html>); its two lines turn into a
+ * cross. While the menu is open the page behind it neither scrolls nor takes the focus
+ * (`data-behind-menu` elements are inert); Escape, a link in the menu and a wider window close it.
  */
-export default function MenuButton({ label, menuId }) {
+export default function MenuButton({ label, closeLabel, menuId }) {
   const [open, setOpen] = useState(false);
   const button = useRef(null);
   const pathname = usePathname();
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    document.body.classList.toggle('menu-open', open);
+    const root = document.documentElement;
+    root.classList.toggle('menu-open', open);
     document.querySelectorAll('[data-behind-menu]').forEach((el) => { el.inert = open; });
     if (!open) return undefined;
-    document.getElementById(menuId)?.querySelector('a')?.focus();
+    // The menu starts where the bar ends, which depends on the announcement above it and the scroll.
+    const bar = button.current?.closest('header');
+    const place = () => root.style.setProperty('--menu-top', `${Math.max(0, bar?.getBoundingClientRect().bottom ?? 64)}px`);
+    place();
+    const observer = new ResizeObserver(place);
+    if (bar) observer.observe(bar);
     const wide = window.matchMedia('(min-width: 1101px)');
     const onKey = (event) => {
-      if (event.key !== 'Escape') return;
+      if (event.key !== 'Escape' || document.querySelector(`#${menuId} details[open]`)) return;
       setOpen(false);
       button.current?.focus();
     };
     const onWide = () => setOpen(false);
-    document.addEventListener('keydown', onKey);
+    // A click on a link to the page that is already open changes no pathname: close on any link.
+    const onLink = (event) => { if (event.target.closest('a[href]')) setOpen(false); };
+    const menu = document.getElementById(menuId);
+    // Capture: runs before the language menu closes its list, so Escape closes only that list first.
+    document.addEventListener('keydown', onKey, true);
     wide.addEventListener('change', onWide);
+    menu?.addEventListener('click', onLink);
     return () => {
-      document.removeEventListener('keydown', onKey);
+      observer.disconnect();
+      document.removeEventListener('keydown', onKey, true);
       wide.removeEventListener('change', onWide);
+      menu?.removeEventListener('click', onLink);
     };
   }, [open, menuId]);
 
   return (
-    <div className="menu-anchor">
-      <button ref={button} type="button" className="menu-button" aria-label={label} aria-expanded={open} aria-controls={menuId} onClick={() => setOpen(!open)}>
-        <Icon name="menu" />
-      </button>
-      <div className="menu-scrim" onClick={() => setOpen(false)} />
-    </div>
+    <button
+      ref={button}
+      type="button"
+      className="menu-button"
+      aria-label={open ? closeLabel : label}
+      aria-expanded={open}
+      aria-controls={menuId}
+      onClick={() => setOpen(!open)}
+    >
+      <span aria-hidden="true"><span /><span /></span>
+    </button>
   );
 }

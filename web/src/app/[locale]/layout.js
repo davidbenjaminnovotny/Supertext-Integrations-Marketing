@@ -85,17 +85,18 @@ export default async function LocaleLayout({ children, params }) {
           }}
         />
         {preview && (
-          <div className="preview-bar">
+          <div className="preview-bar" data-behind-menu="">
             {t.previewMode}
             <a href={`/api/exit-preview?url=/${locale}`}>{t.exitPreview}</a>
             <PreviewListener strapiOrigin={new URL(strapiOrigin).origin} />
           </div>
         )}
+        <a className="skip-link" href="#main" data-behind-menu="">{t.skipToContent}</a>
         <Announcement announcement={global?.announcement} locale={locale} />
         <div className="app">
-          <Header global={global} navigation={navigation} locale={locale} t={t} />
+          <Header global={global} navigation={navigation} locale={locale} german={german} newsGaps={newsGaps} t={t} />
           <div className="page" data-behind-menu="">
-            <main>{children}</main>
+            <main id="main" tabIndex={-1}>{children}</main>
             <Footer global={global} navigation={navigation} locale={locale} german={german} t={t} newsGaps={newsGaps} />
           </div>
         </div>

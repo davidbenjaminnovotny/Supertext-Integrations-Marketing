@@ -228,6 +228,8 @@
   "notFoundTitle": "Page not found",
   "notFoundText": "This page does not exist, or not in this language yet.",
   "menu": "Menu",
+  "closeMenu": "Close menu",
+  "skipToContent": "Skip to content",
   "language": "Language",
   "back": "Back",
   "previewMode": "Preview: you are seeing unpublished changes.",

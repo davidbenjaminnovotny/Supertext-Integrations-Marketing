@@ -44,7 +44,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 24px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 80px; }
 @media (min-width: 1101px) { html { scroll-padding-top: 100px; } }
 body {
   background: var(--ground); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.5; letter-spacing: .1px;
