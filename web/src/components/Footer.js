@@ -6,7 +6,7 @@ import { SOCIAL, supertextFooter } from '@/lib/supertextMenu';
 
 // Phone numbers stay on one line with their country ("DE: +49 30 …").
 const FooterLink = ({ link, locale }) =>
-  /^(tel|mailto):/.test(link.url) ? <a href={link.url}>{link.label.replace(/(?<=\d) (?=\d)/g, '\u00a0')}</a> : <CmsLink link={link} locale={locale} className="" prefetch={false} />;
+  /^(tel|mailto):/.test(link.url) ? <a href={link.url}>{link.label.replace(/ /g, '\u00a0')}</a> : <CmsLink link={link} locale={locale} className="" prefetch={false} />;
 
 const Column = ({ label, links, locale }) => (
   <nav className="footer-column" aria-label={label}>

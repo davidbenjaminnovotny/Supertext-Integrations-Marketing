@@ -10,7 +10,8 @@ import { LOCALE_PREFIX, languagePath, menuLanguages, siteLanguage } from '@/lib/
  * germanFor). Real links in a <details>, so search engines find the versions in the HTML and it
  * works without JavaScript. Each link goes to the same page in that language (an article's news
  * list where it has no version, `newsGaps`); the list closes on Escape and on a click outside.
- * `down`: the list opens downwards (in the phone menu).
+ * `down`: in the phone menu, where the list opens downwards and the button shows the language's
+ * name (supertext.com's footer button shows the short code, its phone menu the name).
  */
 export default function LanguageSwitcher({ locale, german, label, newsGaps, down }) {
   const ref = useRef(null);
@@ -34,7 +35,7 @@ export default function LanguageSwitcher({ locale, german, label, newsGaps, down
     <details className={down ? 'lang-switch lang-down' : 'lang-switch'} ref={ref}>
       <summary aria-label={`${label}: ${current.name}`}>
         <svg aria-hidden="true" focusable="false"><use href="/footer-icons.svg#globe" /></svg>
-        {current.short}
+        {down ? current.name : current.short}
       </summary>
       <nav className="lang-panel" aria-label={label}>
         <ul>
