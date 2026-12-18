@@ -1,7 +1,7 @@
 import 'server-only';
 import qs from 'qs';
 import { draftMode } from 'next/headers';
-import { LOCALES, cmsLocale, siteLanguage } from './i18n';
+import { LOCALES, cmsLocale, siteLanguage, strings } from './i18n';
 import { germanyContent } from './german';
 
 const STRAPI_URL = (process.env.STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
@@ -81,8 +81,18 @@ async function localized(path, query, locale) {
 export const getPage = (slug, locale) =>
   localized('/pages', { filters: { slug: { $eq: slug } }, populate: { seo: { populate: '*' }, blocks: BLOCK_POPULATE } }, locale);
 
-export const getIntegration = (slug, locale) =>
-  localized('/integrations', { filters: { slug: { $eq: slug } }, populate: { logo: true, screenshot: true, features: true, seo: { populate: '*' }, blocks: BLOCK_POPULATE } }, locale);
+/**
+ * The imported screenshots get their alt text once, in English (cms/src/screenshots.js), and an upload
+ * has no translations: in the other languages it is said in the reader's language.
+ */
+function localScreenshot(item, locale) {
+  const shot = item?.screenshot;
+  if (!shot || !/^Supertext translation in /.test(shot.alternativeText || '')) return item;
+  return { ...item, screenshot: { ...shot, alternativeText: strings(locale).screenshotAlt.replace('{system}', item.system) } };
+}
+
+export const getIntegration = async (slug, locale) =>
+  localScreenshot(await localized('/integrations', { filters: { slug: { $eq: slug } }, populate: { logo: true, screenshot: true, features: true, seo: { populate: '*' }, blocks: BLOCK_POPULATE } }, locale), locale);
 
 /** Menus, footer columns, announcement and default SEO texts. The one text with an English fallback: without it there is no menu. */
 export async function getGlobal(locale) {
@@ -104,7 +114,7 @@ export async function getIntegrations(locale) {
     .map((i) => {
       const item = bySlug.get(i.slug);
       // Videos are shared by all languages: the English version has the current ones.
-      return { ...item, demoVideo: i.demoVideo, installVideo: i.installVideo, searchTerms: i.searchTerms, release: releases.get(item.repo) || null };
+      return { ...localScreenshot(item, locale), demoVideo: i.demoVideo, installVideo: i.installVideo, searchTerms: i.searchTerms, release: releases.get(item.repo) || null };
     });
 }
 

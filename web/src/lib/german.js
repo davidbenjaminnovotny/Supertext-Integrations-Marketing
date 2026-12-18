@@ -30,9 +30,12 @@ const sharpS = (word) => {
   return word;
 };
 
-/** Applies `fn` to the plain text only: code, links, URLs, quoted examples and placeholders stay as they are. */
+/**
+ * Applies `fn` to the plain text only: code, links, URLs, quoted or *emphasised* examples and placeholders
+ * stay as they are.
+ */
 export function outsideProtected(text, fn) {
-  const protectedParts = /```[\s\S]*?```|`[^`\n]*`|\]\([^)]*\)|https?:\/\/[^\s)"']+|„[^“\n]*“|«[^»\n]*»|‹[^›\n]*›|"[^"\n]*"|\{[a-zA-Z]+\}|<[^>\n]+>/g;
+  const protectedParts = /```[\s\S]*?```|`[^`\n]*`|(?<!\*)\*[^*\s][^*\n]*\*(?!\*)|\]\([^)]*\)|https?:\/\/[^\s)"']+|„[^“\n]*“|«[^»\n]*»|‹[^›\n]*›|"[^"\n]*"|\{[a-zA-Z]+\}|<[^>\n]+>/g;
   let out = '';
   let last = 0;
   for (const match of text.matchAll(protectedParts)) {
@@ -50,11 +53,13 @@ export function toGermany(text) {
       .replace(WORD, sharpS)
       .replace(/\binnert\b/g, 'innerhalb von')
       .replace(/\bverrechnet\b/g, 'abgerechnet')
-      .replace(/\bkeine Personendaten\b/g, 'keine personenbezogenen Daten')
+      // After "keine …" (also "Keine Passwörter … oder Personendaten") the adjective ends in -en.
+      .replace(/(\b[Kk]eine\b[^.;:\n]*?)\bPersonendaten\b/g, '$1personenbezogenen Daten')
+      .replace(/(^|[.!?]\s+)Personendaten\b/g, '$1Personenbezogene Daten')
       .replace(/\bPersonendaten\b/g, 'personenbezogene Daten')
   );
-  // Quotation marks: German style, also around the protected examples.
-  return out.replace(/«([^»\n]*)»/g, '„$1“').replace(/‹([^›\n]*)›/g, '‚$1‘');
+  // Quotation marks: German style, also around the protected examples; not the example of «Guillemets» itself.
+  return out.replace(/«([^»\n]*)»/g, (all, inner) => (inner === 'Guillemets' ? all : `„${inner}“`)).replace(/‹([^›\n]*)›/g, '‚$1‘');
 }
 
 // Fields of a CMS response that aren't prose: addresses, identifiers, dates, file data.
@@ -64,7 +69,7 @@ const NOT_TEXT = new Set([
   'date', 'createdAt', 'updatedAt', 'publishedAt', 'syncedAt', 'releasedAt', 'version', 'fileDocs', 'demoVideo', 'installVideo',
   '__component',
 ]);
-const looksLikeData = (text) => /^(\/|https?:|mailto:|tel:|#)/.test(text) || /^\d{4}-\d\d-\d\d/.test(text);
+const looksLikeData = (text) => /^(\/|https?:|mailto:|tel:|#)\S*$/.test(text) || /^\d{4}-\d\d-\d\d/.test(text);
 
 /** A CMS response (any JSON) with its texts in the spelling of Germany; identifiers, addresses and files untouched. */
 export function germanyContent(value, key) {

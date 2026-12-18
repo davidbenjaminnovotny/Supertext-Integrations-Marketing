@@ -246,6 +246,7 @@
   "technology": "Technology",
   "supportedVersions": "Supported versions",
   "license": "License",
+  "screenshotAlt": "Supertext translation in {system}",
   "aboutSystem": "About {system}",
   "whatItDoes": "What Supertext does in {system}",
   "howItWorks": "How it works",
