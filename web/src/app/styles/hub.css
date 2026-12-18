@@ -26,7 +26,6 @@
 /* Logos left and right of the search, joined to it by dashed lines (dots run along them, styles/motion.css) */
 .hero-lines { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--mint); stroke-opacity: .4; stroke-width: 1.5; }
 .hero-lines path { vector-effect: non-scaling-stroke; stroke-dasharray: 3 7; stroke-linecap: round; }
-.hero-lines .still { stroke-opacity: .18; stroke-dasharray: none; }
 .hero-tile {
   --size: calc(var(--z) * var(--k, 1));
   position: absolute; width: var(--size); height: var(--size); margin: calc(var(--size) / -2); border-radius: 26%; display: grid; place-items: center; overflow: hidden;
@@ -78,11 +77,11 @@
 .app-card p { margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; color: var(--muted); }
 .app-card p:lang(de), .track p:lang(de) { hyphens: auto; }
 .app-card a { text-decoration: none; }
-.app-card a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+.app-card h2 a::after, .app-card h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
 .app-card a:focus-visible { outline: 0; }
 .app-card a:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 1px; }
-.app-card-action { flex: none; display: grid; place-items: center; min-height: 35px; padding: 0 18px; border-radius: 99px; background: var(--paper); color: var(--ink); transition: background .2s; }
-.app-card:hover .app-card-action { background: var(--line); }
+.app-card-action { position: relative; z-index: 1; flex: none; display: grid; place-items: center; min-height: 35px; padding: 0 18px; border-radius: 99px; background: var(--paper); color: var(--ink); transition: background .2s; }
+.app-card-action:hover { background: var(--line); }
 .app-card-note { flex: none; padding-right: 6px; font-size: 13px; color: var(--muted); }
 
 .callouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }

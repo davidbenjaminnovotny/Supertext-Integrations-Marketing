@@ -19,7 +19,9 @@ export default function IntegrationCard({ item, locale, t, search, plain, headin
         <Heading><Link href={integrationHref(item, locale)}>{item.system}</Link></Heading>
         <p>{item.summary}</p>
       </div>
-      {!plain && live && <span className="app-card-action">{t.integrate}</span>}
+      {/* The same link once more, above the card's link area, so the button reacts only to a pointer on
+          itself; out of the tab order and hidden from screen readers (the name is the link). */}
+      {!plain && live && <Link href={integrationHref(item, locale)} className="app-card-action" tabIndex={-1} aria-hidden="true" prefetch={false}>{t.integrate}</Link>}
       {item.stage === 'in_development' && <span className="app-card-note">{t.inDevelopment}</span>}
     </article>
   );
