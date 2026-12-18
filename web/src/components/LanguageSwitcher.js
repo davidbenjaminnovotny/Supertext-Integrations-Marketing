@@ -33,7 +33,7 @@ export default function LanguageSwitcher({ locale, german, label, newsGaps }) {
     <details className="lang-switch" ref={ref}>
       <summary aria-label={`${label}: ${current.name}`}>
         <svg aria-hidden="true" focusable="false"><use href="/footer-icons.svg#globe" /></svg>
-        {current.short}
+        {current.name}
       </summary>
       <nav className="lang-panel" aria-label={label}>
         <ul>
