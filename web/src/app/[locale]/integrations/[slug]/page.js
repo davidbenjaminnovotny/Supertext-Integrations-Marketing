@@ -24,9 +24,9 @@ import { plainText } from '@/lib/page';
 import { faqJsonLd } from '@/lib/page';
 import { CATEGORY_NAMES, groupOf, relatedTo } from '@/lib/hub';
 import { localizeVersions } from '@/lib/versions';
-import { ACCOUNT_URL, KEY_PAGE_URL, PLATFORM_ACCOUNT_URL, PLATFORM_KEY_URL, format, isLocale, formatLocale, langTag } from '@/lib/i18n';
+import { format, isLocale, formatLocale, langTag } from '@/lib/i18n';
 import { getStrings } from '@/lib/interface-texts';
-import { localizeSupertextUrl } from '@/lib/supertextMenu';
+import { CLASSIC_ACCOUNT_URL, CLASSIC_KEY_URL, localizeSupertextUrl, neoKeyUrl, neoSignupUrl } from '@/lib/supertextMenu';
 
 /** The main button's label, by where it leads. */
 function linkLabel(url, t) {
@@ -231,12 +231,12 @@ export default async function IntegrationPage({ params }) {
       {item.aboutSystem && <Split id="about" title={format(t, 'aboutSystem', system)}><Markdown locale={locale}>{item.aboutSystem}</Markdown></Split>}
       <Split id="start" title={t.gettingStarted}>
         {PLATFORM_ONLY.has(item.slug) ? (
-          <Markdown locale={locale}>{format(t, 'gettingStartedPlatform', { account: PLATFORM_ACCOUNT_URL, apiKey: PLATFORM_KEY_URL })}</Markdown>
+          <Markdown locale={locale}>{format(t, 'gettingStartedPlatform', { account: neoSignupUrl(locale), apiKey: neoKeyUrl(locale) })}</Markdown>
         ) : (
-          <Markdown locale={locale}>{format(t, IN_SUBSCRIPTION.has(item.slug) ? 'gettingStartedSignIn' : 'gettingStartedText', { account: ACCOUNT_URL, apiKey: KEY_PAGE_URL })}</Markdown>
+          <Markdown locale={locale} classic>{format(t, IN_SUBSCRIPTION.has(item.slug) ? 'gettingStartedSignIn' : 'gettingStartedText', { account: CLASSIC_ACCOUNT_URL, apiKey: CLASSIC_KEY_URL })}</Markdown>
         )}
         {PLATFORM_OPTION.has(item.slug) && (
-          <Markdown locale={locale} className="prose more">{format(t, 'gettingStartedPlatformOption', { account: PLATFORM_ACCOUNT_URL, apiKey: PLATFORM_KEY_URL })}</Markdown>
+          <Markdown locale={locale} className="prose more">{format(t, 'gettingStartedPlatformOption', { account: neoSignupUrl(locale), apiKey: neoKeyUrl(locale) })}</Markdown>
         )}
         {IN_SUBSCRIPTION.has(item.slug) ? (
           <div className="box">

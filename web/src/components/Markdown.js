@@ -11,9 +11,10 @@ import { localizeSupertextUrl } from '@/lib/supertextMenu';
 /**
  * Strapi rich text (Markdown, with GitHub's tables, task lists and ~~strikethrough~~; a single ~ stays
  * text, as in "~25 KB"). Raw HTML is not rendered. Runs on the server only. With the strings (`t`),
- * code examples get a Copy button. Links are shown in the reader's language (lib/i18n.js → localizeHref).
+ * code examples get a Copy button. Links are shown in the reader's language (lib/i18n.js → localizeHref);
+ * `classic` keeps supertext.com's Classic account and API key links (lib/supertextMenu.js).
  */
-export default async function Markdown({ children, locale, t, className = 'prose' }) {
+export default async function Markdown({ children, locale, t, className = 'prose', classic = false }) {
   if (!children) return null;
   // Links to articles this language doesn't have go to the version there is (only looked up when the text links to news).
   const newsGaps = /\]\(\/[\w-]+\/news\//.test(children) ? await getNewsGaps().catch(() => ({})) : {};
@@ -23,7 +24,7 @@ export default async function Markdown({ children, locale, t, className = 'prose
         remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
         components={{
           a: ({ href, children: text }) => {
-            const url = currentSiteUrl(localizeSupertextUrl(existingArticleHref(localizeHref(href, locale), locale, newsGaps), locale));
+            const url = currentSiteUrl(localizeSupertextUrl(existingArticleHref(localizeHref(href, locale), locale, newsGaps), locale, { classic }));
             return isExternal(url) ? (
               <a href={url} target="_blank" rel="noopener">{text}</a>
             ) : (

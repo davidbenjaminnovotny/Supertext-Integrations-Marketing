@@ -11,7 +11,11 @@ test('supertext.com links in the reader’s language', () => {
   assert.strictEqual(localizeSupertextUrl('https://www.supertext.com/en/contact', 'it'), 'https://www.supertext.com/it/contatto');
   assert.strictEqual(localizeSupertextUrl('https://www.supertext.com/en/documentation/api', 'de-DE'), 'https://www.supertext.com/de-DE/neo/dokumentation/api');
   assert.strictEqual(localizeSupertextUrl('https://www.supertext.com/en/documentation/api', 'en'), 'https://www.supertext.com/en/neo/documentation/api');
-  assert.strictEqual(localizeSupertextUrl('https://www.supertext.com/en/integrations/api', 'fr'), 'https://www.supertext.com/fr/integrations/api');
+  // Classic account and API key pages: the Neo platform's, unless the integration needs Classic keys.
+  assert.strictEqual(localizeSupertextUrl('https://www.supertext.com/en/integrations/api', 'fr'), 'https://platform.supertext.com/fr/settings/integrations/api-keys');
+  assert.strictEqual(localizeSupertextUrl('https://www.supertext.com/en/integrations/api/', 'de-DE'), 'https://platform.supertext.com/de-DE/settings/integrations/api-keys');
+  assert.strictEqual(localizeSupertextUrl('https://www.supertext.com/person/en/account/signin', 'it'), 'https://platform.supertext.com/it/signup');
+  assert.strictEqual(localizeSupertextUrl('https://www.supertext.com/en/integrations/api', 'fr', { classic: true }), 'https://www.supertext.com/fr/integrations/api');
   assert.strictEqual(localizeSupertextUrl('https://www.supertext.com/en/unknown', 'fr'), 'https://www.supertext.com/en/unknown');
   assert.strictEqual(localizeSupertextUrl('/en/pricing', 'fr'), '/en/pricing');
 });

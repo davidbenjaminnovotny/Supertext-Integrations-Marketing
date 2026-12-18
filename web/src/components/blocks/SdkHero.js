@@ -5,7 +5,8 @@ import Markdown from '../Markdown';
 import Split from '../Split';
 import Tabs from '../Tabs';
 import { SDK_SAMPLES } from '@/lib/sdk-samples';
-import { ACCOUNT_URL, KEY_PAGE_URL, format } from '@/lib/i18n';
+import { format } from '@/lib/i18n';
+import { neoKeyUrl, neoSignupUrl } from '@/lib/supertextMenu';
 
 const cardFor = (cards, name) => cards?.find((card) => String(card.title).startsWith(name));
 
@@ -54,7 +55,7 @@ export default function SdkHero({ hero, block, locale, t }) {
       <Split id="start" title={t.sdkStepsTitle}>
         <ol className="numbered">
           {[['sdkStep1', 'sdkStep1Text'], ['sdkStep2', 'sdkStep2Text'], ['sdkStep3', 'sdkStep3Text']].map(([name, text]) => (
-            <li key={name}><b>{t[name]}</b><Markdown locale={locale} className="row-text">{format(t, text, { account: ACCOUNT_URL, apiKey: KEY_PAGE_URL })}</Markdown></li>
+            <li key={name}><b>{t[name]}</b><Markdown locale={locale} className="row-text">{format(t, text, { account: neoSignupUrl(locale), apiKey: neoKeyUrl(locale) })}</Markdown></li>
           ))}
         </ol>
       </Split>

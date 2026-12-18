@@ -10,6 +10,16 @@
 import { baseLanguage, siteLanguage } from './i18n.js';
 
 const BASE = 'https://www.supertext.com';
+/** The Neo platform (production), where accounts and API keys are made; same five locale codes as this site. */
+export const NEO_PLATFORM = 'https://platform.supertext.com';
+/** supertext.com's Classic pages for an account and an API key, still linked by the CMS texts. */
+export const CLASSIC_KEY_URL = 'https://www.supertext.com/en/integrations/api';
+export const CLASSIC_ACCOUNT_URL = 'https://www.supertext.com/person/en/account/signin';
+// nosemgrep: node_api_key -- public page addresses, not keys
+const NEO_PATHS = { [CLASSIC_KEY_URL]: '/settings/integrations/api-keys', [CLASSIC_ACCOUNT_URL]: '/signup' };
+/** The Neo platform's API key page or sign-up page in the reader's language. */
+export const neoKeyUrl = (locale) => `${NEO_PLATFORM}/${siteLanguage(locale).code}/settings/integrations/api-keys`;
+export const neoSignupUrl = (locale) => `${NEO_PLATFORM}/${siteLanguage(locale).code}/signup`;
 const CONTACT = [['CH: +41 43 500 33 80', 'tel:+41435003380'], ['DE: +49 30 201 696 100', 'tel:+4930201696100'], ['hello@supertext.com', 'mailto:hello@supertext.com']];
 
 // Per language: the column headings and links of supertext.com's footer (Contact, Legal, Company),
@@ -75,9 +85,13 @@ const column = ([label, links], locale) => ({ label, links: links.map(([text, pa
 
 /**
  * A www.supertext.com/en/… address in the reader's language, where supertext.com has that page
- * (PATHS); other addresses are returned unchanged.
+ * (PATHS); other addresses are returned unchanged. supertext.com's Classic account and API key
+ * pages become the Neo platform's (sign-up, Settings → Integrations → API keys), where keys are
+ * made now; `classic` keeps them, for the integrations that work with Classic API keys only.
  */
-export function localizeSupertextUrl(url, locale) {
+export function localizeSupertextUrl(url, locale, { classic = false } = {}) {
+  const neo = !classic && locale && NEO_PATHS[String(url || '').replace(/\/$/, '')];
+  if (neo) return `${NEO_PLATFORM}/${siteLanguage(locale).code}${neo}`;
   const m = /^https:\/\/www\.supertext\.com\/en\/([^?#]+?)\/?([?#].*)?$/.exec(url || '');
   if (!locale || !m || !(m[1] in PATHS)) return url;
   const path = PATHS[m[1]][baseLanguage(locale)] ?? m[1];

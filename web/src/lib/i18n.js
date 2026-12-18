@@ -452,9 +452,9 @@ const STRINGS = {
     copied: 'Copied',
     sdkStepsTitle: 'Three steps to the first translation',
     sdkStep1: 'Create an account',
-    sdkStep1Text: 'Sign up at [supertext.com]({account}).',
+    sdkStep1Text: 'Sign up at [platform.supertext.com]({account}).',
     sdkStep2: 'Generate a key',
-    sdkStep2Text: 'Under [Integrations, API]({apiKey}). You need the Admin role.',
+    sdkStep2Text: 'Under [Settings → Integrations → API keys]({apiKey}). You need the Admin role in your workspace.',
     sdkStep3: 'Install and translate',
     sdkStep3Text: 'Pick your language above and copy the line.',
     sdkGuideText: 'Learned from more than 30 Supertext plugins and written down in the [integration guide]({guide}).',
@@ -797,9 +797,9 @@ const STRINGS = {
     copied: 'Kopiert',
     sdkStepsTitle: 'In drei Schritten zur ersten Übersetzung',
     sdkStep1: 'Konto erstellen',
-    sdkStep1Text: 'Registrieren Sie sich auf [supertext.com]({account}).',
+    sdkStep1Text: 'Registrieren Sie sich auf [platform.supertext.com]({account}).',
     sdkStep2: 'Schlüssel erstellen',
-    sdkStep2Text: 'Unter [Integrationen, API]({apiKey}). Sie brauchen die Rolle Admin.',
+    sdkStep2Text: 'Unter [Einstellungen → Integrationen → API-Schlüssel]({apiKey}). Sie brauchen die Rolle Admin in Ihrem Workspace.',
     sdkStep3: 'Installieren und übersetzen',
     sdkStep3Text: 'Wählen Sie oben Ihre Sprache und kopieren Sie die Zeile.',
     sdkGuideText: 'Gelernt aus mehr als 30 Supertext-Plugins und festgehalten im [Integrationsleitfaden]({guide}).',
@@ -1142,9 +1142,9 @@ const STRINGS = {
     copied: 'Copié',
     sdkStepsTitle: 'Trois étapes jusqu’à la première traduction',
     sdkStep1: 'Créez un compte',
-    sdkStep1Text: 'Inscrivez-vous sur [supertext.com]({account}).',
+    sdkStep1Text: 'Inscrivez-vous sur [platform.supertext.com]({account}).',
     sdkStep2: 'Générez une clé',
-    sdkStep2Text: 'Sous [Intégrations, API]({apiKey}). Le rôle Admin est requis.',
+    sdkStep2Text: 'Sous [Paramètres → Intégrations → Clés API]({apiKey}). Le rôle Admin de l’espace de travail est requis.',
     sdkStep3: 'Installez et traduisez',
     sdkStep3Text: 'Choisissez votre langage ci-dessus et copiez la ligne.',
     sdkGuideText: 'Le fruit de plus de 30 plugins Supertext, consigné dans le [guide d’intégration]({guide}).',
@@ -1487,9 +1487,9 @@ const STRINGS = {
     copied: 'Copiato',
     sdkStepsTitle: 'Tre passi fino alla prima traduzione',
     sdkStep1: 'Crei un account',
-    sdkStep1Text: 'Si registri su [supertext.com]({account}).',
+    sdkStep1Text: 'Si registri su [platform.supertext.com]({account}).',
     sdkStep2: 'Generi una chiave',
-    sdkStep2Text: 'In [Integrazioni, API]({apiKey}). Serve il ruolo Admin.',
+    sdkStep2Text: 'In [Impostazioni → Integrazioni → Chiavi API]({apiKey}). Serve il ruolo Admin nello spazio di lavoro.',
     sdkStep3: 'Installi e traduca',
     sdkStep3Text: 'Scelga il linguaggio qui sopra e copi la riga.',
     sdkGuideText: 'Imparato da oltre 30 plugin Supertext e raccolto nella [guida all’integrazione]({guide}).',
@@ -1520,15 +1520,8 @@ const STRINGS = {
   },
 };
 
-/** Supertext's login page in the reader's language (de-CH for both German versions). */
-export const loginUrl = (code) =>
-  `https://login.supertext.com/${{ de: 'de-CH', fr: 'fr', it: 'it' }[baseLanguage(code)] || 'en'}`;
-export const ACCOUNT_URL = 'https://www.supertext.com/person/en/account/signin';
-// nosemgrep: node_api_key -- a public URL (the page where the key is generated), not a key
-export const KEY_PAGE_URL = 'https://www.supertext.com/en/integrations/api';
-/** Supertext's platform API (API v2): accounts and workspace keys are made on platform.supertext.com. */
-export const PLATFORM_ACCOUNT_URL = 'https://platform.supertext.com/en/signup';
-export const PLATFORM_KEY_URL = 'https://platform.supertext.com/en/settings/integrations';
+/** The Neo platform's login (login.supertext.com, as on www.supertext.com) in the reader's language: same five codes. */
+export const loginUrl = (code) => `https://login.supertext.com/${siteLanguage(code).code}`;
 
 const TABLES = new Map();
 /**
