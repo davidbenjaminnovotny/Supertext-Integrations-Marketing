@@ -43,7 +43,7 @@ const STATIC = {
 const WITH_HERO = ['blocks.integration-grid', 'blocks.roadmap'];
 const NEEDS_INTEGRATIONS = ['blocks.integration-grid', 'blocks.plan-cards', 'blocks.roadmap', 'blocks.statistics'];
 const BAND_LOGOS = ['wordpress-wpml', 'typo3', 'shopify', 'adobe-indesign', 'hubspot', 'joomla'];
-const leadsTo = (link, path) => Boolean(link?.url) && new RegExp(`${path}/?$`).test(link.url);
+const leadsTo = (link, path) => Boolean(link?.url) && String(link.url).replace(/\/$/, '').endsWith(path);
 
 /** Renders a Strapi dynamic zone. Unknown block types are skipped. `platform`: the integration whose page it is on. */
 export default async function Blocks({ blocks, locale, t, platform }) {
