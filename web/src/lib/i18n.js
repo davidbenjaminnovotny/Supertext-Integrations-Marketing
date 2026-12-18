@@ -5,15 +5,15 @@ import { toGermany } from './german.js';
 // The five languages of www.supertext.com, with the same codes, in the same order: the code is the
 // path segment (/de-CH/…), the html lang and the hreflang value. `cms` is the Strapi locale the
 // content comes from, `strings` the interface table below, `name` the name in the language menu
-// (supertext.com lists German once), also on the menu's button.
+// (supertext.com lists German once) and `short` the menu button's label.
 // German for Germany has no content of its own: it is the Swiss German text in Germany's spelling
 // (`germany`, lib/german.js), for the interface texts as well as the CMS content.
 export const SITE_LANGUAGES = [
-  { code: 'en', cms: 'en', strings: 'en', name: 'English' },
-  { code: 'de-DE', cms: 'de', strings: 'de', name: 'Deutsch', germany: true },
-  { code: 'de-CH', cms: 'de', strings: 'de', name: 'Deutsch' },
-  { code: 'fr', cms: 'fr', strings: 'fr', name: 'Français' },
-  { code: 'it', cms: 'it', strings: 'it', name: 'Italiano' },
+  { code: 'en', cms: 'en', strings: 'en', name: 'English', short: 'EN' },
+  { code: 'de-DE', cms: 'de', strings: 'de', name: 'Deutsch', short: 'DE (DE)', germany: true },
+  { code: 'de-CH', cms: 'de', strings: 'de', name: 'Deutsch', short: 'DE (CH)' },
+  { code: 'fr', cms: 'fr', strings: 'fr', name: 'Français', short: 'FR' },
+  { code: 'it', cms: 'it', strings: 'it', name: 'Italiano', short: 'IT' },
 ];
 export const LOCALES = SITE_LANGUAGES.map((l) => l.code);
 /** Where a visitor goes whose browser asks for none of the five (supertext.com's default). */
