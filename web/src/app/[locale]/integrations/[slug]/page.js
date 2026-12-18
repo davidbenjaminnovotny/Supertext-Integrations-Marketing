@@ -59,7 +59,9 @@ export async function generateMetadata({ params }) {
     brandTitle(planned ? format(t, roadmap ? 'plannedMetaTitleRoadmap' : 'plannedMetaTitleRequest', system) : format(t, 'integrationTitle', system));
   // Lead with what people search for ("Shopify AI translation plugin: …") where the summary doesn't name
   // the system; fill short ones from the description text.
-  const named = (text) => (text && !text.toLowerCase().includes(item.system.toLowerCase()) ? `${format(t, 'integrationTitle', system)}: ${text}` : text);
+  // French puts a (non-breaking) space before the colon.
+  const colon = locale === 'fr' ? '\u00a0: ' : ': ';
+  const named = (text) => (text && !text.toLowerCase().includes(item.system.toLowerCase()) ? `${format(t, 'integrationTitle', system)}${colon}${text}` : text);
   const firstSentence = (md) => plainText(md || '').match(/^.*?[.!?](\s|$)/)?.[0]?.trim();
   const description = item.seo?.metaDescription
     ? metaDescription([item.seo.metaDescription])
