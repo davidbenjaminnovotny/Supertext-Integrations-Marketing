@@ -113,6 +113,7 @@ a.announcement-inner:hover .announcement-cta { text-decoration: underline; text-
 .footer-column h2 { margin-bottom: 14px; color: #fff; font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 1.35; letter-spacing: 0; }
 .footer-column ul { display: grid; gap: 10px; }
 .footer-column a { color: var(--on-dark); overflow-wrap: break-word; hyphens: auto; }
+.footer-column .footer-contact { hyphens: manual; }
 .footer-column a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .footer-base { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px 24px; margin-top: 48px; padding-top: 24px; border-top: 1px solid #ffffff1f; }
 .footer-base p { color: var(--on-dark-muted); text-align: center; }

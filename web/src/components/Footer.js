@@ -4,9 +4,15 @@ import LanguageSwitcher from './LanguageSwitcher';
 import { withoutHiddenLinks } from '@/lib/hidden-links';
 import { SOCIAL, supertextFooter } from '@/lib/supertextMenu';
 
-// A phone number never breaks; on a narrow phone it may go below its country ("DE:").
+// A phone number never breaks; on a narrow phone it may go below its country ("DE:"). An email
+// address breaks only after the "@", never with a hyphen.
+const contact = (label) => {
+  const at = label.indexOf('@');
+  if (at < 0) return label.replace(/(?<=[\d+]) (?=\d)/g, '\u00a0');
+  return <>{label.slice(0, at + 1)}<wbr />{label.slice(at + 1)}</>;
+};
 const FooterLink = ({ link, locale }) =>
-  /^(tel|mailto):/.test(link.url) ? <a href={link.url}>{link.label.replace(/(?<=[\d+]) (?=\d)/g, '\u00a0')}</a> : <CmsLink link={link} locale={locale} className="" prefetch={false} />;
+  /^(tel|mailto):/.test(link.url) ? <a href={link.url} className="footer-contact">{contact(link.label)}</a> : <CmsLink link={link} locale={locale} className="" prefetch={false} />;
 
 const Column = ({ label, links, locale }) => (
   <nav className="footer-column" aria-label={label}>
