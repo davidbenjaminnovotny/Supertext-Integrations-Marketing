@@ -4,7 +4,12 @@ import { format, isLocale } from '@/lib/i18n';
 import { notFound } from 'next/navigation';
 import { getStrings } from '@/lib/interface-texts';
 
-export const metadata = { title: 'Thank you', robots: { index: false } };
+export async function generateMetadata({ params }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const t = await getStrings(locale);
+  return { title: t.thanksTitle, robots: { index: false, follow: false } };
+}
 
 async function summary(sessionId) {
   if (!sessionId) return null;
