@@ -102,7 +102,6 @@ export default async function Roadmap({ hero, block, integrations, locale, t }) 
       {title && (
         <SearchHero wide title={title} text={text} heading={hero ? 'h1' : 'h2'} places={HERO_PLACES}
           logos={heroLogos(integrations.filter((i) => ['in_development', 'roadmap'].includes(i.stage)), HERO_LOGOS, 10)}
-          moving={(item) => item.stage === 'in_development'}
         >
           <ListSearch listId={LIST_ID} locale={locale} labels={searchLabels(t, t.roadmapSearchLabel, t.roadmapSearchPlaceholder)} known={knownSystems(integrations, ['live'])} />
         </SearchHero>

@@ -20,7 +20,8 @@
   /* Statistics: bars grow once when they scroll into view (Reveal.js), a few milliseconds apart. */
   .stats-bar .bar { transform-origin: bottom; transition: transform 900ms var(--ease-out) calc(min(var(--i, 0), 18) * 50ms); }
   .stats-hbars .fill { transform-origin: left; transition: transform 900ms var(--ease-out) calc(min(var(--i, 0), 12) * 60ms); }
-  .hero-lines path:not(.still) { animation: dash 2.4s linear infinite; }
+  /* Every hero line flows towards the text, each out of step with the next (7 phases over one loop). */
+  .hero-lines path { animation: dash 2.4s linear calc(var(--i, 0) * -0.34s) infinite; }
   .hero-tile { animation: bob 6s ease-in-out var(--delay) infinite alternate; }
   .wire::before { animation: wire 2.4s linear infinite; }
 }

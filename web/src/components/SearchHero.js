@@ -13,15 +13,16 @@ function line([x, y]) {
 
 /**
  * The dark panel the start page and the roadmap open with: heading, one sentence and the search
- * (children), and up to ten logos around them that a line joins to it. `moving(item)`: whether dots
- * run along an item's line. `places`: other positions and sizes for the logos.
+ * (children), and up to ten logos around them that a dashed line joins to it. Dots run along every
+ * line the same way, each a little out of step with the next (styles/motion.css; still with reduced
+ * motion). `places`: other positions and sizes for the logos.
  */
-export default function SearchHero({ title, text, logos, moving = () => true, wide, places = PLACES, heading: Heading = 'h1', children }) {
+export default function SearchHero({ title, text, logos, wide, places = PLACES, heading: Heading = 'h1', children }) {
   const items = logos.slice(0, places.length);
   return (
     <section className={`hub-hero${wide ? ' wide' : ''}`}>
       <svg className="hero-lines" viewBox="0 0 1000 340" preserveAspectRatio="none" aria-hidden="true">
-        {items.map((item, i) => <path key={item.slug} className={moving(item) ? undefined : 'still'} d={line(places[i])} />)}
+        {items.map((item, i) => <path key={item.slug} d={line(places[i])} style={{ '--i': i }} />)}
       </svg>
       <div aria-hidden="true">
         {items.map((item, i) => (
