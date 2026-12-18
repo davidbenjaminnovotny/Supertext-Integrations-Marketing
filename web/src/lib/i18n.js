@@ -1,140 +1,140 @@
 // Site languages and the interface strings that don't come from the CMS.
 // Formal address (Sie, vous, Lei); "Supertext", placeholders and URLs stay as they are.
-//
-// One row per site language: `code` is the path segment (/de-ch/…), `cms` the Strapi locale,
-// `lang` the language tag (html lang, hreflang), `name` the name in the language list (the names
-// of Supertext's own list, written in the language itself). `strings` names a reviewed table
-// below; languages without one get their interface texts from the CMS (Supertext translations,
-// lib/interface-texts.js). `news` is the site language whose articles the news pages show: the
-// regional variants and the languages added from December 2026 have no news of their own. `noindex` keeps a language out of search engines
-// (the Swiss German dialects, November 2026: machine translations, and Google has no search
-// language for them); its pages stay reachable from the language menu.
+import { toGermany } from './german.js';
+
+// The five languages of www.supertext.com, with the same codes, in the same order: the code is the
+// path segment (/de-CH/…), the html lang and the hreflang value. `cms` is the Strapi locale the
+// content comes from, `strings` the interface table below, `name` the name in the language menu
+// (supertext.com lists German once) and `short` the menu button's label.
+// German for Germany has no content of its own: it is the Swiss German text in Germany's spelling
+// (`germany`, lib/german.js), for the interface texts as well as the CMS content.
 export const SITE_LANGUAGES = [
-  { code: 'en', cms: 'en', lang: 'en', name: 'English', strings: 'en' },
-  { code: 'de-ch', cms: 'de', lang: 'de-CH', name: 'Deutsch (Schweiz)', strings: 'de' },
-  { code: 'de-de', cms: 'de-DE', lang: 'de-DE', name: 'Deutsch (Deutschland)', news: 'de-ch' },
-  { code: 'de-at', cms: 'de-AT', lang: 'de-AT', name: 'Deutsch (Österreich)', news: 'de-ch' },
-  { code: 'gsw-zh', cms: 'gsw-u-sd-chzh', lang: 'gsw-u-sd-chzh', name: 'Schweizerdeutsch (Zürich)', news: 'de-ch', noindex: true },
-  { code: 'gsw-be', cms: 'gsw-u-sd-chbe', lang: 'gsw-u-sd-chbe', name: 'Schweizerdeutsch (Bern)', news: 'de-ch', noindex: true },
-  { code: 'fr-ch', cms: 'fr', lang: 'fr-CH', name: 'Français (Suisse)', strings: 'fr' },
-  { code: 'fr-fr', cms: 'fr-FR', lang: 'fr-FR', name: 'Français (France)', news: 'fr-ch' },
-  { code: 'it', cms: 'it', lang: 'it', name: 'Italiano', strings: 'it' },
-  // Supertext's other languages, one every two days from December 2026: machine-translated from
-  // English, no news of their own (the news pages show the English articles).
-  { code: 'bg', cms: 'bg', lang: 'bg', name: 'Български', news: 'en' },
-  { code: 'cs', cms: 'cs', lang: 'cs', name: 'Čeština', news: 'en' },
-  { code: 'da', cms: 'da', lang: 'da', name: 'Dansk', news: 'en' },
-  { code: 'el', cms: 'el', lang: 'el', name: 'Ελληνικά', news: 'en' },
-  { code: 'es', cms: 'es', lang: 'es', name: 'Español', news: 'en' },
-  { code: 'fi', cms: 'fi', lang: 'fi', name: 'Suomi', news: 'en' },
+  { code: 'en', cms: 'en', strings: 'en', name: 'English', short: 'EN' },
+  { code: 'de-DE', cms: 'de', strings: 'de', name: 'Deutsch', short: 'DE (DE)', germany: true },
+  { code: 'de-CH', cms: 'de', strings: 'de', name: 'Deutsch', short: 'DE (CH)' },
+  { code: 'fr', cms: 'fr', strings: 'fr', name: 'Français', short: 'FR' },
+  { code: 'it', cms: 'it', strings: 'it', name: 'Italiano', short: 'IT' },
 ];
 export const LOCALES = SITE_LANGUAGES.map((l) => l.code);
-export const DEFAULT_LOCALE = 'en';
-export const LANGUAGE_NAMES = Object.fromEntries(SITE_LANGUAGES.map((l) => [l.code, l.name]));
+/** Where a visitor goes whose browser asks for none of the five (supertext.com's default). */
+export const DEFAULT_LOCALE = 'de-CH';
 const BY_CODE = Object.fromEntries(SITE_LANGUAGES.map((l) => [l.code, l]));
 
 export const isLocale = (value) => LOCALES.includes(value);
 /** The row of a site language (English for an unknown code). */
 export const siteLanguage = (code) => BY_CODE[code] || BY_CODE.en;
-/** Strapi locale of a site language; `forNews` gives the one whose articles it shows. */
-export const cmsLocale = (code, forNews = false) => {
-  const row = siteLanguage(code);
-  return forNews && row.news ? siteLanguage(row.news).cms : row.cms;
-};
-/** Language tag for html lang (hreflang: hreflangTag). */
-export const langTag = (code) => siteLanguage(code).lang;
+/** Strapi locale of a site language. */
+export const cmsLocale = (code) => siteLanguage(code).cms;
+/** Language tag for html lang and hreflang: the code itself. */
+export const langTag = (code) => siteLanguage(code).code;
 /**
- * hreflang tag of a site language, or null. Google takes only ISO 639-1 languages (and ISO 3166-1
- * regions), so Swiss German (gsw, and its dialect subtags) gets none: its pages stay indexed under
- * their own address and canonical, but aren't offered to searchers as an alternate version.
- */
-export const hreflangTag = (code) => {
-  const { lang } = siteLanguage(code);
-  return lang.startsWith('gsw') ? null : lang;
-};
-/** Catch-alls for German and French speakers outside the listed countries: the first version there is. */
-const HREFLANG_FALLBACKS = { de: ['de-de', 'de-ch'], fr: ['fr-fr', 'fr-ch'] };
-/**
- * hreflang → address for the versions in `locales`; `url(code)` builds the address. Adds `de`
- * and `fr` (HREFLANG_FALLBACKS) and x-default (English).
+ * hreflang → address for the versions in `locales`; `url(code)` builds the address. x-default is
+ * the English version (else the default language's, else the first), as on supertext.com.
  */
 export function hreflangs(locales, url) {
   const out = {};
-  for (const code of locales) {
-    const tag = hreflangTag(code);
-    if (tag) out[tag] = url(code);
-  }
-  for (const [tag, order] of Object.entries(HREFLANG_FALLBACKS)) {
-    const code = order.find((c) => locales.includes(c));
-    if (code && !out[tag]) out[tag] = url(code);
-  }
-  if (locales.includes('en')) out['x-default'] = url('en');
+  for (const code of LOCALES) if (locales.includes(code)) out[code] = url(code);
+  const fallback = ['en', DEFAULT_LOCALE, ...LOCALES].find((code) => locales.includes(code));
+  if (fallback) out['x-default'] = url(fallback);
   return out;
 }
-/** The Swiss site's own languages: a bare tag means the Swiss variant (Swiss date and number formats). */
-const SWISS_BASE = ['en', 'de', 'fr', 'it'];
-/**
- * Locale for dates and numbers: the language's country (Swiss formats where Switzerland is meant:
- * bare en, de, fr, it); any other bare language (bg, ja …) uses its own default formats.
- */
+/** Locale for dates and numbers: Swiss formats for English, French and Italian (a Swiss site). */
 export const formatLocale = (code) => {
-  const { lang } = siteLanguage(code);
-  if (lang.startsWith('gsw')) return 'gsw-CH';
-  return lang.includes('-') || !SWISS_BASE.includes(lang) ? lang : `${lang}-CH`;
+  const { code: tag } = siteLanguage(code);
+  return tag.includes('-') ? tag : `${tag}-CH`;
 };
+/** en, de, fr or it: for texts that exist per language only (emails, Stripe, version notes). */
+export const baseLanguage = (code) => siteLanguage(code).code.split('-')[0];
+/** Open Graph locale (language_TERRITORY): en_US, de_DE, de_CH, fr_CH, it_CH. */
+export const ogLocale = (code) => (siteLanguage(code).code === 'en' ? 'en_US' : formatLocale(code).replace('-', '_'));
+
 /**
- * en, de, fr or it: for texts that exist per language only (supertext.com's menu, Stripe);
- * Swiss German → de, every other language → en.
+ * Codes the site used before it took supertext.com's five (December 2026), lower case → today's
+ * code. The proxy redirects these addresses for good (308); LOCALE_PREFIX keeps recognising them,
+ * so links written with /de/ or /de-ch/ in CMS texts still turn into the reader's language.
  */
-export const baseLanguage = (code) => {
-  const language = siteLanguage(code).lang.split('-')[0];
-  if (language === 'gsw') return 'de';
-  return SWISS_BASE.includes(language) ? language : 'en';
+export const MOVED_LOCALES = {
+  de: 'de-CH', 'de-ch': 'de-CH', 'de-de': 'de-DE', 'de-at': 'de-DE', 'gsw-zh': 'de-CH', 'gsw-be': 'de-CH',
+  'fr-ch': 'fr', 'fr-fr': 'fr',
+  bg: 'en', cs: 'en', da: 'en', el: 'en', es: 'en', fi: 'en',
 };
+/** Today's code for a path segment in any spelling (/DE-ch, /fr-ch, /EN), or null when it isn't a language. */
+export function localeFor(segment) {
+  const value = String(segment || '').toLowerCase();
+  return LOCALES.find((code) => code.toLowerCase() === value) || MOVED_LOCALES[value] || null;
+}
+/** Matches the language segment at the start of a path, in any spelling and for the old codes. */
+export const LOCALE_PREFIX = new RegExp(
+  `^/(${[...LOCALES, ...Object.keys(MOVED_LOCALES)].sort((a, b) => b.length - a.length).join('|')})(?=/|\\?|#|$)`,
+  'i'
+);
+
 /**
- * Open Graph locale (language_TERRITORY): en_US, de_CH, de_DE, gsw_CH, fr_FR, bg_BG … A language
- * without a region gets its most likely one (Intl.Locale#maximize: bg → BG, ja → JP, zh-Hans → CN).
+ * The language a visitor gets on an address without one, as on supertext.com: the language they
+ * chose before (`cookie`, NEXT_LOCALE), else the first of the browser's languages (Accept-Language,
+ * by preference) the site has: the exact one (de-CH), else the first of that language (de, de-AT →
+ * de-DE; fr-CH → fr), else the default (de-CH).
  */
-export const ogLocale = (code) => {
-  if (code === 'en') return 'en_US';
-  const locale = formatLocale(code);
-  if (locale.startsWith('gsw')) return 'gsw_CH';
-  try {
-    const { language, region } = new Intl.Locale(locale).maximize();
-    if (region) return `${language}_${region}`;
-  } catch {
-    // fall through
+export function preferredLocale(acceptLanguage, cookie) {
+  if (isLocale(cookie)) return cookie;
+  const wanted = String(acceptLanguage || '')
+    .split(',')
+    .map((part) => {
+      const [tag, ...params] = part.trim().split(';');
+      const q = params.map((p) => p.trim().match(/^q=([\d.]+)$/)).find(Boolean);
+      return { tag: tag.trim().toLowerCase(), q: q ? Number(q[1]) : 1 };
+    })
+    .filter((entry) => entry.tag && entry.q > 0)
+    .sort((a, b) => b.q - a.q);
+  for (const { tag } of wanted) {
+    const exact = LOCALES.find((code) => code.toLowerCase() === tag);
+    if (exact) return exact;
+    const language = LOCALES.find((code) => code.split('-')[0] === tag.split('-')[0]);
+    if (language) return language;
   }
-  return locale.replace('-', '_');
-};
-/** Whether search engines may index a site language's pages (see `noindex` above). */
-export const indexedLanguage = (code) => !siteLanguage(code).noindex;
-/** Site languages search engines may index: the sitemap lists these only. */
-export const INDEXED_LOCALES = SITE_LANGUAGES.filter((l) => !l.noindex).map((l) => l.code);
-/** Site languages with news of their own (the others show these articles). */
-export const NEWS_LOCALES = SITE_LANGUAGES.filter((l) => !l.news).map((l) => l.code);
-/** The site language whose article a news page shows (itself, or de-ch / fr-ch). */
-export const newsLocale = (code) => siteLanguage(code).news || siteLanguage(code).code;
+  return DEFAULT_LOCALE;
+}
 /**
- * Old addresses (/de/…, /fr/…) and where they went in November 2026. The proxy redirects them
- * (308) until 10 January 2027; LOCALE_PREFIX keeps recognising them for good, so links written
- * with /de/ in CMS texts still turn into the reader's language.
+ * The entries of the language menu: one per language, as on supertext.com (English, Deutsch,
+ * Français, Italiano). "Deutsch" is the German the reader is in; from another language it is
+ * `german`, the German version for this visitor (germanFor).
  */
-export const MOVED_LOCALES = { de: 'de-ch', fr: 'fr-ch' };
+export function menuLanguages(locale, german = DEFAULT_LOCALE) {
+  const seen = new Set();
+  const out = [];
+  for (const row of SITE_LANGUAGES) {
+    const language = row.code.split('-')[0];
+    if (seen.has(language)) continue;
+    seen.add(language);
+    const own = baseLanguage(locale) === language;
+    const code = own ? locale : language === 'de' ? german : row.code;
+    out.push({ code, name: row.name, current: own });
+  }
+  return out;
+}
+/**
+ * The German version for a visitor who isn't reading German: the one they chose before, else by
+ * the browser's German (de-CH and de-LI → Switzerland, any other German → Germany), else Swiss.
+ */
+export function germanFor(acceptLanguage, cookie) {
+  if (isLocale(cookie) && cookie.startsWith('de')) return cookie;
+  const tags = String(acceptLanguage || '').toLowerCase().split(',').map((part) => part.split(';')[0].trim());
+  const german = tags.find((tag) => tag === 'de' || tag.startsWith('de-'));
+  // No German among the browser's languages: the visitor's country decides (fr-CH, it-CH, en-CH → Swiss).
+  if (!german) return tags.some((tag) => /-(de|at)$/.test(tag)) ? 'de-DE' : 'de-CH';
+  return /^de-(ch|li)$/.test(german) ? 'de-CH' : german === 'de' && tags.some((tag) => tag.endsWith('-ch')) ? 'de-CH' : 'de-DE';
+}
 /**
  * The address of the current page (`rest`, the path without its language) in another site language.
- * Pages and integrations fall back to English, so they exist in every language; an article exists only
- * in the news languages that have it (`newsGaps`: slug → those news languages, only for articles missing
- * somewhere), and elsewhere the link goes to that language's news list instead of a redirect.
+ * An article exists only in the languages it is written in (`newsGaps`: slug → those languages,
+ * only for articles missing somewhere); elsewhere the link goes to that language's news list.
  */
 export function languagePath(code, rest, newsGaps = {}) {
   const article = rest.match(/^\/news\/([^/?#]+)/);
   const versions = article && newsGaps[article[1]];
-  if (versions && !versions.includes(newsLocale(code))) return `/${code}/news`;
+  if (versions && !versions.includes(code)) return `/${code}/news`;
   return `/${code}${rest}`;
 }
-/** Matches the language segment at the start of a path. */
-export const LOCALE_PREFIX = new RegExp(`^/(${[...LOCALES, ...Object.keys(MOVED_LOCALES)].map((c) => c.replace('-', '\\-')).join('|')})(?=/|\\?|#|$)`);
 
 const STRINGS = {
   en: {
@@ -372,7 +372,6 @@ const STRINGS = {
     previewMode: 'Preview: you are seeing unpublished changes.',
     exitPreview: 'Exit preview',
     // Footer of the languages translated by the CMS (no reviewed table here): de-DE, de-AT, Swiss German, fr-FR.
-    machineTranslated: 'This page was translated automatically from English with [Supertext](https://www.supertext.com).',
     searchLabel: 'Search integrations',
     searchPlaceholder: 'Search, e.g. WordPress, shop, PHP',
     searchRequest: 'Request it',
@@ -718,7 +717,6 @@ const STRINGS = {
     back: 'Zurück',
     previewMode: 'Vorschau: Sie sehen unveröffentlichte Änderungen.',
     exitPreview: 'Vorschau beenden',
-    machineTranslated: 'Diese Seite wurde mit [Supertext](https://www.supertext.com) automatisch aus dem Englischen übersetzt.',
     searchLabel: 'Integrationen durchsuchen',
     searchPlaceholder: 'Suchen, z. B. WordPress, Shop, PHP',
     searchRequest: 'Plugin wünschen',
@@ -1064,7 +1062,6 @@ const STRINGS = {
     back: 'Retour',
     previewMode: 'Aperçu : vous voyez des modifications non publiées.',
     exitPreview: 'Quitter l’aperçu',
-    machineTranslated: 'Cette page a été traduite automatiquement de l’anglais avec [Supertext](https://www.supertext.com).',
     searchLabel: 'Rechercher des intégrations',
     searchPlaceholder: 'Rechercher, p. ex. WordPress, boutique, PHP',
     searchRequest: 'Le demander',
@@ -1410,7 +1407,6 @@ const STRINGS = {
     back: 'Indietro',
     previewMode: 'Anteprima: sta vedendo modifiche non pubblicate.',
     exitPreview: 'Esci dall’anteprima',
-    machineTranslated: 'Questa pagina è stata tradotta automaticamente dall’inglese con [Supertext](https://www.supertext.com).',
     searchLabel: 'Cerca integrazioni',
     searchPlaceholder: 'Cerchi, ad es. WordPress, negozio, PHP',
     searchRequest: 'Lo richieda',
@@ -1524,7 +1520,7 @@ const STRINGS = {
   },
 };
 
-/** Supertext's login page in the reader's language (de-CH for every German variant and Swiss German). */
+/** Supertext's login page in the reader's language (de-CH for both German versions). */
 export const loginUrl = (code) =>
   `https://login.supertext.com/${{ de: 'de-CH', fr: 'fr', it: 'it' }[baseLanguage(code)] || 'en'}`;
 export const ACCOUNT_URL = 'https://www.supertext.com/person/en/account/signin';
@@ -1534,34 +1530,52 @@ export const KEY_PAGE_URL = 'https://www.supertext.com/en/integrations/api';
 export const PLATFORM_ACCOUNT_URL = 'https://platform.supertext.com/en/signup';
 export const PLATFORM_KEY_URL = 'https://platform.supertext.com/en/settings/integrations';
 
+const TABLES = new Map();
 /**
- * The reviewed string table of a language (plain object, so it can be passed to client
- * components). Languages without a reviewed table get English here; pages use getStrings()
- * (lib/interface-texts.js), which adds their Supertext translations from the CMS.
+ * The interface texts of a site language (plain object, so it can be passed to client
+ * components). Every language has every text: the tables are complete (test/i18n.test.mjs), and
+ * German for Germany is the Swiss German table in Germany's spelling.
  */
-export const strings = (locale) => ({ ...STRINGS.en, ...(STRINGS[siteLanguage(locale).strings] || {}) });
+export function strings(locale) {
+  const row = siteLanguage(locale);
+  if (!TABLES.has(row.code)) {
+    const table = { ...STRINGS.en, ...STRINGS[row.strings] };
+    TABLES.set(row.code, row.germany ? Object.fromEntries(Object.entries(table).map(([key, text]) => [key, toGermany(text)])) : table);
+  }
+  return TABLES.get(row.code);
+}
 
 /** One string with {placeholder} substitution. */
 export const format = (table, key, values = {}) =>
   (table[key] ?? key).replace(/\{(\w+)\}/g, (m, name) => (name in values ? values[name] : m));
 
-/** CMS links are written with /en/…; show them in the reader's language. */
 /**
- * The language segment for a path: an article (/news/<slug>) of a regional variant goes to its
- * parent's address (de-de → de-ch), the one the article's canonical names, so links don't point
- * at a copy. Everything else, the news list included, stays in the reader's language.
+ * A link to an article (already in the reader's language) that the language doesn't have
+ * (`newsGaps`, see languagePath): the article itself in English, or in the language it was written
+ * in, instead of an address that only redirects to the news list.
  */
-export const articleLocale = (locale, path) => (/^\/news\/[^/?#]+/.test(path) ? newsLocale(locale) : locale);
+export function existingArticleHref(url, locale, newsGaps = {}) {
+  const article = String(url || '').match(/^\/[^/]+\/news\/([^/?#]+)(.*)$/);
+  const versions = article && newsGaps[article[1]];
+  if (!versions?.length || versions.includes(locale)) return url;
+  return `/${versions.includes('en') ? 'en' : versions[0]}/news/${article[1]}${article[2]}`;
+}
+/** An address of this site written out in full (https://integrations.supertext.com/de-ch/…) with today's language code. */
+export function currentSiteUrl(url) {
+  const own = String(url || '').match(/^(https:\/\/integrations\.supertext\.com)\/([^/?#]+)(.*)$/);
+  const code = own && localeFor(own[2]);
+  return code ? `${own[1]}/${code}${own[3]}` : url;
+}
 
-/** `/${locale}/news/${slug}`: an article's address for a reader of `locale` (see articleLocale). */
-export const articleHref = (locale, slug) => `/${newsLocale(locale)}/news/${slug}`;
+/** `/${locale}/news/${slug}`: an article's address. */
+export const articleHref = (locale, slug) => `/${locale}/news/${slug}`;
 
+/** CMS links are written with /en/…; show them in the reader's language. */
 export function localizeHref(url, locale) {
   if (!url) return '#';
   const match = url.match(LOCALE_PREFIX);
   if (!match) return url;
-  const rest = url.slice(match[0].length);
-  return `/${articleLocale(locale, rest)}${rest}`;
+  return `/${locale}${url.slice(match[0].length)}`;
 }
 
 export const isExternal = (url) => /^https?:\/\//.test(url || '');

@@ -40,7 +40,7 @@ test('highlighting keeps the code unchanged and marks strings, keywords and comm
 });
 
 test('supported versions in the reader’s language', () => {
-  assert.strictEqual(localizeVersions('TYPO3 12 or later', 'de-ch'), 'TYPO3 12 oder neuer');
-  assert.strictEqual(localizeVersions('Any Mailchimp account', 'fr-fr'), 'Tout compte Mailchimp');
+  assert.strictEqual(localizeVersions('TYPO3 12 or later', 'de-CH'), 'TYPO3 12 oder neuer');
+  assert.strictEqual(localizeVersions('Any Mailchimp account', 'fr'), 'Tout compte Mailchimp');
   assert.strictEqual(localizeVersions('TYPO3 12 or later', 'en'), 'TYPO3 12 or later');
 });

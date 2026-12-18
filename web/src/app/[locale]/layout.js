@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { draftMode } from 'next/headers';
+import { cookies, draftMode, headers } from 'next/headers';
 import { Archivo, Inter } from 'next/font/google';
 import { preload } from 'react-dom';
 import Announcement from '@/components/Announcement';
@@ -8,7 +8,7 @@ import Footer from '@/components/Footer';
 import PreviewListener from '@/components/PreviewListener';
 import { getGlobal, getNewsGaps } from '@/lib/strapi';
 import { siteNavigation } from '@/lib/navigation';
-import { LOCALES, isLocale, langTag } from '@/lib/i18n';
+import { LOCALES, germanFor, isLocale, langTag } from '@/lib/i18n';
 import { JsonLd, ORG, SITE_URL, metaDescription, robotsFor, translatedBy } from '@/lib/seo';
 import '../globals.css';
 import { getStrings } from '@/lib/interface-texts';
@@ -57,6 +57,8 @@ export default async function LocaleLayout({ children, params }) {
   if (!isLocale(locale)) notFound();
   const [{ isEnabled: preview }, global, newsGaps] = await Promise.all([draftMode(), getGlobal(locale).catch(() => null), getNewsGaps().catch(() => ({}))]);
   const t = await getStrings(locale);
+  // The German version the language menu offers a reader of another language.
+  const german = germanFor((await headers()).get('accept-language'), (await cookies()).get('NEXT_LOCALE')?.value);
   const navigation = siteNavigation(global?.navigation);
   const strapiOrigin = (process.env.STRAPI_PUBLIC_URL || process.env.STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
   return (
@@ -91,7 +93,7 @@ export default async function LocaleLayout({ children, params }) {
           <Header global={global} navigation={navigation} locale={locale} t={t} />
           <div className="page" data-behind-menu="">
             <main>{children}</main>
-            <Footer global={global} navigation={navigation} locale={locale} t={t} newsGaps={newsGaps} />
+            <Footer global={global} navigation={navigation} locale={locale} german={german} t={t} newsGaps={newsGaps} />
           </div>
         </div>
       </body>

@@ -7,7 +7,7 @@ import Markdown from '@/components/Markdown';
 import NewsCard, { PostMeta, articleSystems } from '@/components/NewsCard';
 import { getArticle, getArticles, getIntegrations, hasPlugin, imageProps, mediaUrl, translatedLocales } from '@/lib/strapi';
 import { JsonLd, ORG, SITE_URL, alternates, brandTitle, metaDescription, social, robotsFor, translatedBy } from '@/lib/seo';
-import { articleHref, isLocale, langTag, newsLocale } from '@/lib/i18n';
+import { articleHref, isLocale, langTag } from '@/lib/i18n';
 import { getStrings } from '@/lib/interface-texts';
 
 export async function generateMetadata({ params }) {
@@ -61,9 +61,9 @@ export default async function ArticlePage({ params }) {
         description: article.excerpt,
         datePublished: article.date,
         dateModified: article.updatedAt || article.date,
-        inLanguage: langTag(newsLocale(locale)),
+        inLanguage: langTag(locale),
         // Translated from English, unless the article was written in its language (no English version).
-        ...translatedBy(newsLocale(locale), versions.includes('en')),
+        ...translatedBy(locale, versions.includes('en')),
         mainEntityOfPage: pageUrl,
         ...(cover && { image: [cover.src] }),
         author: { '@type': 'Organization', name: 'Supertext', url: ORG.url },
