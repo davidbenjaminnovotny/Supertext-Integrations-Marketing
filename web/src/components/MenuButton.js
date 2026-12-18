@@ -30,12 +30,20 @@ export default function MenuButton({ label, closeLabel, menuId }) {
     const onKey = (event) => {
       if (event.key !== 'Escape' || document.querySelector(`#${menuId} details[open]`)) return;
       setOpen(false);
-      button.current?.focus();
+      button.current?.focus({ preventScroll: true });
     };
     const onWide = () => setOpen(false);
     // A click on a link to the page that is already open changes no pathname: close on any link.
     const onLink = (event) => { if (event.target.closest('a[href]')) setOpen(false); };
     const menu = document.getElementById(menuId);
+    // overflow:hidden on <html> doesn't stop a finger or a wheel on the bar (iOS Safari, Chrome on
+    // Android): only the menu itself scrolls, and only when it is longer than the screen.
+    const hold = (event) => {
+      const inMenu = menu?.contains(event.target);
+      if (!inMenu || menu.scrollHeight <= menu.clientHeight) event.preventDefault();
+    };
+    document.addEventListener('wheel', hold, { passive: false });
+    document.addEventListener('touchmove', hold, { passive: false });
     // Capture: runs before the language menu closes its list, so Escape closes only that list first.
     document.addEventListener('keydown', onKey, true);
     wide.addEventListener('change', onWide);
@@ -45,6 +53,8 @@ export default function MenuButton({ label, closeLabel, menuId }) {
       document.removeEventListener('keydown', onKey, true);
       wide.removeEventListener('change', onWide);
       menu?.removeEventListener('click', onLink);
+      document.removeEventListener('wheel', hold);
+      document.removeEventListener('touchmove', hold);
     };
   }, [open, menuId]);
 
