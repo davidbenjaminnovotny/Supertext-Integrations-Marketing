@@ -2719,7 +2719,7 @@ const UPDATES = [
   { id: '2026-11-faq-links', run: addFaqLinks },
   // Example paths in articles that Google mistook for this site's pages (404s in Search Console).
   { id: '2026-12-neutral-example-paths', run: neutralExamplePaths },
-  // Footer without the comparison and the Swiss German page; variants' labels re-paired.
+  // Footer without the comparison and the Swiss German page.
   { id: '2026-12-footer-links', run: trimFooterLinks },
   { id: '2026-12-supertext-footer', run: supertextFooter },
   // Plan cards lost their plans in every translated language (fixed in translate-site.js).
