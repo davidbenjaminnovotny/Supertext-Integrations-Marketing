@@ -69,7 +69,8 @@ export default function PlannedIntegration({ item, locale, t, all, requests = 0 
       <DetailHero
         back={{ href: `/${locale}/integrations`, label: t.allIntegrations }}
         item={item}
-        title={`${t.integrationHeading} ${item.system}`}
+        // What the page is (a plugin to come, or how to translate today), not a plugin that seems to exist.
+        title={format(t, roadmap ? 'plannedMetaTitleRoadmap' : 'plannedMetaTitleRequest', system)}
         text={format(t, roadmap ? 'plannedLeadRoadmap' : 'plannedLeadRequest', system)}
       >
         <Link href={requestHref} className="btn btn-primary">{t.sendRequest}</Link>
