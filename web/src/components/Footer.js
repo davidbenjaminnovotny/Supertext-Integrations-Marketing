@@ -1,46 +1,52 @@
+import Link from 'next/link';
 import CmsLink from './CmsLink';
 import LanguageSwitcher from './LanguageSwitcher';
-import { siteLanguage } from '@/lib/i18n';
-import { footerPages } from '@/lib/navigation';
-import { SOCIAL, hasSupertextWording, supertextFooter } from '@/lib/supertextMenu';
+import { withoutHiddenLinks } from '@/lib/hidden-links';
+import { SOCIAL, supertextFooter } from '@/lib/supertextMenu';
 
-/** A text with [links](https://…): links open in a new tab. */
-function WithLinks({ text }) {
-  const parts = String(text || '').split(/(\[[^\]]+\]\([^)\s]+\))/);
-  return parts.map((part, i) => {
-    const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
-    return m ? <a key={i} href={m[2]} target="_blank" rel="noopener">{m[1]}</a> : part;
-  });
-}
-
+// Phone numbers don't break between their digit groups.
 const FooterLink = ({ link, locale }) =>
-  /^(tel|mailto):/.test(link.url) ? <a href={link.url}>{link.label}</a> : <CmsLink link={link} locale={locale} className="" prefetch={false} />;
+  /^(tel|mailto):/.test(link.url) ? <a href={link.url}>{link.label.replace(/(?<=\d) (?=\d)/g, '\u00a0')}</a> : <CmsLink link={link} locale={locale} className="" prefetch={false} />;
+
+const Column = ({ label, links, locale }) => (
+  <nav className="footer-column" aria-label={label}>
+    <h2>{label}</h2>
+    <ul>
+      {links.map((link) => <li key={link.url}><FooterLink link={link} locale={locale} /></li>)}
+    </ul>
+  </nav>
+);
 
 /**
- * The footer: one line with the links people look for, and under it, quieter, the language menu, the
- * pages that aren't in the menu (CMS footer columns) and supertext.com's company links, in
- * supertext.com's own wording (lib/supertextMenu.js).
+ * The footer, built like supertext.com's: a dark panel with the logo, columns of links and, on the
+ * last line, the language menu, the note and the social networks. The first columns are this
+ * site's (CMS footer columns, then the menu's links to other sites as "Resources"); contact, legal
+ * and company are supertext.com's, in its own wording (lib/supertextMenu.js).
  */
-export default function Footer({ global, navigation, locale, t, newsGaps }) {
+export default function Footer({ global, navigation, locale, german, t, newsGaps }) {
   const supertext = supertextFooter(locale);
-  // The note in supertext.com's wording where it has the language, otherwise the CMS's translation.
-  const note = hasSupertextWording(locale) ? supertext.note : String(global?.footerNote || '').replace(/\s*🇨🇭\s*$/u, '');
-  const main = [...navigation.external, { label: 'supertext.com', url: supertext.home }, ...supertext.main];
-  const more = [...footerPages(global?.footerColumns, navigation), ...supertext.more, ...SOCIAL];
+  const own = withoutHiddenLinks(global?.footerColumns || []).filter((column) => column.links?.length);
+  const resources = { label: supertext.resources, links: [...navigation.external, { label: 'supertext.com', url: supertext.home }] };
+  const columns = [...own, resources, supertext.contact, supertext.legal, supertext.company];
   return (
     <footer className="footer">
-      <div className="footer-line">
-        <span>{note}</span>
-        {main.map((link) => <FooterLink key={link.url} link={link} locale={locale} />)}
+      <Link href={`/${locale}`} className="footer-logo" prefetch={false}><span>{global?.siteName || 'Supertext'}</span></Link>
+      <div className="footer-columns">
+        {columns.map((column) => <Column key={column.label} label={column.label} links={column.links} locale={locale} />)}
       </div>
-      <div className="footer-line footer-more">
-        <LanguageSwitcher locale={locale} label={t.language} newsGaps={newsGaps} />
-        {more.map((link) => <FooterLink key={link.url} link={link} locale={locale} />)}
+      <div className="footer-base">
+        <LanguageSwitcher locale={locale} german={german} label={t.language} newsGaps={newsGaps} />
+        <p>{supertext.note}</p>
+        <ul className="footer-social">
+          {SOCIAL.map(({ label, icon, url }) => (
+            <li key={icon}>
+              <a href={url} target="_blank" rel="noopener" aria-label={label}>
+                <svg aria-hidden="true" focusable="false"><use href={`/footer-icons.svg#${icon}`} /></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-      {/* Languages without a reviewed interface table are machine translations of the English site. */}
-      {!siteLanguage(locale).strings && t.machineTranslated && (
-        <p className="footer-translated"><WithLinks text={t.machineTranslated} /></p>
-      )}
     </footer>
   );
 }

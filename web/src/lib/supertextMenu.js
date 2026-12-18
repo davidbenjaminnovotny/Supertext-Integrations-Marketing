@@ -1,49 +1,51 @@
 /**
  * The wording and addresses of www.supertext.com (neo site, December 2026), so both sites say the
- * same: the footer's legal, contact and company links, the footer note, the login
- * label and supertext.com's localized paths. Texts are supertext.com's own (not machine
- * translations); update them here when supertext.com changes.
+ * same: the footer's contact, legal and company columns, the footer note, the login label and
+ * supertext.com's localized paths. Texts are supertext.com's own; update them here when
+ * supertext.com changes.
  *
- * supertext.com has English, Swiss German (/de-CH), German for Germany (/de-DE, same wording and
- * paths), French and Italian. Other site languages use the closest one (baseLanguage: Swiss German
- * dialects → de-CH, all others → English).
+ * supertext.com has the same five languages as this site, under the same codes: /en, /de-DE,
+ * /de-CH (same German wording and paths in both), /fr and /it.
  */
 import { baseLanguage, siteLanguage } from './i18n.js';
 
 const BASE = 'https://www.supertext.com';
+const CONTACT = [['CH: +41 43 500 33 80', 'tel:+41435003380'], ['DE: +49 30 201 696 100', 'tel:+4930201696100'], ['hello@supertext.com', 'mailto:hello@supertext.com']];
 
+// Per language: the column headings and links of supertext.com's footer (Contact, Legal, Company),
+// its "Resources" heading, the login label and the footer note.
 const TEXTS = {
   en: {
     login: 'Log in',
-    // Legal notice, privacy policy, contact
-    main: [['Legal notice', '/imprint'], ['Privacy policy', '/neo/privacy'], ['Contact', '/contact']],
-    // T&Cs, company, phone and email
-    more: [['T&Cs', '/neo/gtc'], ['About us', '/about-supertext'], ['Work at Supertext', '/work-at-supertext'], ['Register as a freelancer', 'https://supertext.com/services/en/startapplication'], ['CH: +41 43 500 33 80', 'tel:+41435003380'], ['DE: +49 30 201 696 100', 'tel:+4930201696100'], ['hello@supertext.com', 'mailto:hello@supertext.com']],
     note: 'Proudly built and hosted in Switzerland',
+    resources: 'Resources',
+    contact: 'Contact',
+    legal: ['Legal', [['Legal notice', '/imprint'], ['T&Cs', '/neo/gtc'], ['Privacy policy', '/neo/privacy']]],
+    company: ['Company', [['About us', '/about-supertext'], ['Work at Supertext', '/work-at-supertext'], ['Contact', '/contact'], ['Register as a freelancer', 'https://supertext.com/services/en/startapplication']]],
   },
   de: {
     login: 'Anmelden',
-    // Legal notice, privacy policy, contact
-    main: [['Impressum', '/impressum'], ['Datenschutzerklärung', '/neo/datenschutz'], ['Kontakt', '/kontakt']],
-    // T&Cs, company, phone and email
-    more: [['AGB', '/neo/agb'], ['Über uns', '/ueber-supertext'], ['Arbeiten bei Supertext', '/arbeiten-bei-supertext'], ['Als Freelancer:in registrieren', 'https://supertext.com/services/de/startapplication'], ['CH: +41 43 500 33 80', 'tel:+41435003380'], ['DE: +49 30 201 696 100', 'tel:+4930201696100'], ['hello@supertext.com', 'mailto:hello@supertext.com']],
     note: 'Mit Stolz in der Schweiz entwickelt und gehostet',
+    resources: 'Ressourcen',
+    contact: 'Kontakt',
+    legal: ['Rechtliches', [['Impressum', '/impressum'], ['AGB', '/neo/agb'], ['Datenschutzerklärung', '/neo/datenschutz']]],
+    company: ['Unternehmen', [['Über uns', '/ueber-supertext'], ['Arbeiten bei Supertext', '/arbeiten-bei-supertext'], ['Kontakt', '/kontakt'], ['Als Freelancer:in registrieren', 'https://supertext.com/services/de/startapplication']]],
   },
   fr: {
     login: 'Se connecter',
-    // Legal notice, privacy policy, contact
-    main: [['Mentions légales', '/mentions-legales'], ['Déclaration de protection des données', '/neo/confidentialite'], ['Contact', '/contact']],
-    // T&Cs, company, phone and email
-    more: [['CGV', '/neo/cgv'], ['À propos de nous', '/a-propos-supertext'], ['Travailler chez Supertext', '/travailler-chez-supertext'], ['S’inscrire en tant que freelance', 'https://supertext.com/services/fr/startapplication'], ['CH: +41 43 500 33 80', 'tel:+41435003380'], ['DE: +49 30 201 696 100', 'tel:+4930201696100'], ['hello@supertext.com', 'mailto:hello@supertext.com']],
     note: 'Fièrement développé et hébergé en Suisse',
+    resources: 'Ressources',
+    contact: 'Contact',
+    legal: ['Informations juridiques', [['Mentions légales', '/mentions-legales'], ['CGV', '/neo/cgv'], ['Déclaration de protection des données', '/neo/confidentialite']]],
+    company: ['Entreprise', [['À propos de nous', '/a-propos-supertext'], ['Travailler chez Supertext', '/travailler-chez-supertext'], ['Contact', '/contact'], ['S’inscrire en tant que freelance', 'https://supertext.com/services/fr/startapplication']]],
   },
   it: {
     login: 'Accedi',
-    // Legal notice, privacy policy, contact
-    main: [['Colophon', '/imprint'], ['Informativa sulla protezione dei dati', '/neo/privacy'], ['Contatti', '/contatto']],
-    // T&Cs, company, phone and email
-    more: [['CGC', '/neo/cg'], ['Chi siamo', '/supertext-sul-web'], ['Lavora da Supertext', '/lavorare-da-supertext'], ['Registrati come freelance', 'https://supertext.com/services/it/startapplication'], ['CH: +41 43 500 33 80', 'tel:+41435003380'], ['DE: +49 30 201 696 100', 'tel:+4930201696100'], ['hello@supertext.com', 'mailto:hello@supertext.com']],
     note: 'Sviluppo e hosting 100% svizzeri',
+    resources: 'Risorse',
+    contact: 'Contatti',
+    legal: ['Note legali', [['Colophon', '/imprint'], ['CGC', '/neo/cg'], ['Informativa sulla protezione dei dati', '/neo/privacy']]],
+    company: ['Azienda', [['Chi siamo', '/supertext-sul-web'], ['Lavora da Supertext', '/lavorare-da-supertext'], ['Contatti', '/contatto'], ['Registrati come freelance', 'https://supertext.com/services/it/startapplication']]],
   },
 };
 
@@ -61,22 +63,15 @@ const PATHS = {
   privacy: { en: 'neo/privacy', de: 'neo/datenschutz', fr: 'neo/confidentialite', it: 'neo/privacy' },
 };
 
-/** supertext.com's locale prefix for a site language: en, de-CH, de-DE, fr, it. */
-export function supertextLocale(locale) {
-  const base = baseLanguage(locale);
-  if (base !== 'de') return base;
-  return /^de-(DE|AT)$/i.test(siteLanguage(locale).lang) ? 'de-DE' : 'de-CH';
-}
-
-/** True where supertext.com has the reader's language itself (not only the closest one). */
-export const hasSupertextWording = (locale) => siteLanguage(locale).lang.split('-')[0] === baseLanguage(locale);
+/** supertext.com's locale prefix for a site language: the same code. */
+export const supertextLocale = (locale) => siteLanguage(locale).code;
 
 const texts = (locale) => TEXTS[baseLanguage(locale)] || TEXTS.en;
 
 /** Full addresses and tel:/mailto: links stay as they are; paths go to supertext.com in the reader's language. */
 const ABSOLUTE = ['http:', 'https:', 'tel:', 'mailto:'];
 const href = (path, locale) => (ABSOLUTE.some((prefix) => path.startsWith(prefix)) ? path : `${BASE}/${supertextLocale(locale)}${path}`);
-const link = ([label, path], locale) => ({ label, url: href(path, locale) });
+const column = ([label, links], locale) => ({ label, links: links.map(([text, path]) => ({ label: text, url: href(path, locale) })) });
 
 /**
  * A www.supertext.com/en/… address in the reader's language, where supertext.com has that page
@@ -85,25 +80,26 @@ const link = ([label, path], locale) => ({ label, url: href(path, locale) });
 export function localizeSupertextUrl(url, locale) {
   const m = /^https:\/\/www\.supertext\.com\/en\/([^?#]+?)\/?([?#].*)?$/.exec(url || '');
   if (!locale || !m || !(m[1] in PATHS)) return url;
-  const base = baseLanguage(locale);
-  const path = PATHS[m[1]][base] ?? m[1];
+  const path = PATHS[m[1]][baseLanguage(locale)] ?? m[1];
   return `${BASE}/${supertextLocale(locale)}/${path}${m[2] || ''}`;
 }
 
-/** supertext.com's links in the footer, the footer note and the login label. */
+/** supertext.com's footer columns (contact, legal, company), its home page, the footer note and the login label. */
 export function supertextFooter(locale) {
   const m = texts(locale);
   return {
     home: `${BASE}/${supertextLocale(locale)}`,
-    main: m.main.map((l) => link(l, locale)),
-    more: m.more.map((l) => link(l, locale)),
+    resources: m.resources,
+    contact: column([m.contact, CONTACT], locale),
+    legal: column(m.legal, locale),
+    company: column(m.company, locale),
     note: m.note,
     login: m.login,
   };
 }
 
 export const SOCIAL = [
-  { label: 'YouTube', url: 'https://www.youtube.com/@supertext' },
-  { label: 'Meetup', url: 'https://www.meetup.com/language-ai-meetup/' },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/company/supertext-group' },
+  { label: 'YouTube', icon: 'youtube', url: 'https://www.youtube.com/@supertext' },
+  { label: 'Meetup', icon: 'meetup', url: 'https://www.meetup.com/language-ai-meetup/' },
+  { label: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/company/supertext-group' },
 ];

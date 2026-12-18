@@ -26,6 +26,7 @@ import { CATEGORY_NAMES, groupOf, relatedTo } from '@/lib/hub';
 import { localizeVersions } from '@/lib/versions';
 import { ACCOUNT_URL, KEY_PAGE_URL, PLATFORM_ACCOUNT_URL, PLATFORM_KEY_URL, format, isLocale, formatLocale, langTag } from '@/lib/i18n';
 import { getStrings } from '@/lib/interface-texts';
+import { localizeSupertextUrl } from '@/lib/supertextMenu';
 
 /** The main button's label, by where it leads. */
 function linkLabel(url, t) {
@@ -240,7 +241,7 @@ export default async function IntegrationPage({ params }) {
         {IN_SUBSCRIPTION.has(item.slug) ? (
           <div className="box">
             <div><b>{t.inSubscriptionTitle}</b><p>{format(t, 'inSubscriptionText', system)}</p></div>
-            <a className="btn btn-small btn-secondary" href={`https://www.supertext.com/${locale}/subscriptions`} target="_blank" rel="noopener">{t.seeSubscriptions}</a>
+            <a className="btn btn-small btn-secondary" href={localizeSupertextUrl('https://www.supertext.com/en/subscriptions', locale)} target="_blank" rel="noopener">{t.seeSubscriptions}</a>
           </div>
         ) : (
           <div className="box">

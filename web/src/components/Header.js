@@ -4,7 +4,7 @@ import { Icon } from './Icons';
 import MenuButton from './MenuButton';
 import NavLink from './NavLink';
 import { localizeHref, loginUrl } from '@/lib/i18n';
-import { hasSupertextWording, supertextFooter } from '@/lib/supertextMenu';
+import { supertextFooter } from '@/lib/supertextMenu';
 
 const ICONS = { integrations: 'integrations', sdk: 'sdk', support: 'support', news: 'news', roadmap: 'roadmap' };
 const iconFor = ({ url }) => (url.includes('github.com') ? 'code' : ICONS[url.split('/').pop()] || 'docs');
@@ -19,7 +19,7 @@ export default function Header({ global, navigation, locale, t }) {
   // Its label is supertext.com's where supertext.com has the reader's language.
   const login = global?.loginLink && {
     href: loginUrl(locale),
-    label: hasSupertextWording(locale) ? supertextFooter(locale).login : global.loginLink.label,
+    label: supertextFooter(locale).login,
   };
   const loginLink = login && <a className="btn btn-small btn-login" href={login.href} target="_blank" rel="noopener">{login.label}</a>;
   const name = global?.siteName || 'Supertext';
