@@ -104,6 +104,10 @@ h2 { font-size: 28px; text-wrap: balance; }
 .back-link { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; color: var(--on-dark); font-size: 14px; text-decoration: none; }
 .back-link:hover { color: #fff; }
 .back-link svg { width: 16px; transform: scaleX(-1); }
+/* Touch screens: small links get a finger-sized hit area without moving anything. */
+@media (pointer: coarse) {
+  .back-link, .arrow-link { padding-block: 11px; margin-block: -11px; }
+}
 
 /* Integration logo */
 .mark {
