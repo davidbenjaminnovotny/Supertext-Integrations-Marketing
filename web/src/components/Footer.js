@@ -4,7 +4,7 @@ import LanguageSwitcher from './LanguageSwitcher';
 import { withoutHiddenLinks } from '@/lib/hidden-links';
 import { SOCIAL, supertextFooter } from '@/lib/supertextMenu';
 
-// Phone numbers don't break between their digit groups.
+// Phone numbers stay on one line with their country ("DE: +49 30 …").
 const FooterLink = ({ link, locale }) =>
   /^(tel|mailto):/.test(link.url) ? <a href={link.url}>{link.label.replace(/(?<=\d) (?=\d)/g, '\u00a0')}</a> : <CmsLink link={link} locale={locale} className="" prefetch={false} />;
 
