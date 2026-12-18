@@ -36,3 +36,11 @@ test('a CMS response: texts change, identifiers, addresses and files do not', ()
     count: 3, flag: true, empty: null,
   });
 });
+
+test('Markdown bodies, emphasised examples and personal data', () => {
+  assert.equal(germanyContent({ body: '# Grosse Titel' }).body, '# Große Titel', 'a body starting with a heading is prose');
+  assert.equal(germanyContent({ anchor: '#grosse' }).anchor, '#grosse', 'an anchor is not');
+  assert.equal(toGermany('Man schreibt *Strasse*, nie *Straße*.'), 'Man schreibt *Strasse*, nie *Straße*.');
+  assert.equal(toGermany('«Guillemets» statt „Gänsefüsschen“, «gross»'), '«Guillemets» statt „Gänsefüsschen“, „gross“');
+  assert.equal(toGermany('Keine Passwörter oder Personendaten. Personendaten bleiben hier.'), 'Keine Passwörter oder personenbezogenen Daten. Personenbezogene Daten bleiben hier.');
+});
