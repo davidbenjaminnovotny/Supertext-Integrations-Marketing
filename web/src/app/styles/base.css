@@ -107,6 +107,9 @@ h2 { font-size: 28px; text-wrap: balance; }
 /* Touch screens: small links get a finger-sized hit area without moving anything. */
 @media (pointer: coarse) {
   .back-link, .arrow-link { padding-block: 11px; margin-block: -11px; }
+  /* Underlined names and version numbers: a larger invisible hit area around the word. */
+  .link-list a, .stats-table td a { position: relative; }
+  .link-list a::after, .stats-table td a::after { content: ''; position: absolute; inset: -10px -8px; }
 }
 
 /* Integration logo */
