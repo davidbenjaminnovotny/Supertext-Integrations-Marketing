@@ -58,7 +58,8 @@ export default async function LocaleLayout({ children, params }) {
   const [{ isEnabled: preview }, global, newsGaps] = await Promise.all([draftMode(), getGlobal(locale).catch(() => null), getNewsGaps().catch(() => ({}))]);
   const t = await getStrings(locale);
   // The German version the language menu offers a reader of another language.
-  const german = germanFor((await headers()).get('accept-language'), (await cookies()).get('NEXT_LOCALE')?.value);
+  // The German last read (cookie set by proxy.js), else the browser's.
+  const german = germanFor((await headers()).get('accept-language'), (await cookies()).get('NEXT_LOCALE_GERMAN')?.value);
   const navigation = siteNavigation(global?.navigation);
   const strapiOrigin = (process.env.STRAPI_PUBLIC_URL || process.env.STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
   return (

@@ -5,6 +5,8 @@ import { CSP_REPORT_URL, contentSecurityPolicy, newNonce } from '@/lib/csp';
 const strapiUrl = (process.env.STRAPI_PUBLIC_URL || process.env.STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
 /** The visitor's language choice, as on supertext.com (same name; for the browser session, this site only). */
 const LOCALE_COOKIE = 'NEXT_LOCALE';
+/** The German last read (de-DE or de-CH): "Deutsch" in the language menu of the other languages leads there (germanFor). */
+export const GERMAN_COOKIE = 'NEXT_LOCALE_GERMAN';
 
 /**
  * Languages work as on www.supertext.com: /en, /de-DE, /de-CH, /fr, /it.
@@ -31,6 +33,9 @@ export function proxy(request) {
     response.headers.set('Content-Security-Policy', csp);
     response.headers.set('Reporting-Endpoints', `csp="${CSP_REPORT_URL}"`);
     if (remembered !== first) response.cookies.set(LOCALE_COOKIE, first, { path: '/', sameSite: 'lax' });
+    if (first.startsWith('de-') && request.cookies.get(GERMAN_COOKIE)?.value !== first) {
+      response.cookies.set(GERMAN_COOKIE, first, { path: '/', sameSite: 'lax' });
+    }
     return response;
   }
   const moved = localeFor(first);
