@@ -9,6 +9,7 @@ import { getArticle, getArticles, getIntegrations, hasPlugin, imageProps, mediaU
 import { JsonLd, ORG, SITE_URL, alternates, brandTitle, metaDescription, social, robotsFor, translatedBy } from '@/lib/seo';
 import { articleHref, isLocale, langTag } from '@/lib/i18n';
 import { getStrings } from '@/lib/interface-texts';
+import { DEFAULT_CARD } from '@/lib/og-cards';
 
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
@@ -65,7 +66,8 @@ export default async function ArticlePage({ params }) {
         // Translated from English, unless the article was written in its language (no English version).
         ...translatedBy(locale, versions.includes('en')),
         mainEntityOfPage: pageUrl,
-        ...(cover && { image: [cover.src] }),
+        // Google wants an image for an article: without a cover, the site's card (as in og:image).
+        image: [cover ? cover.src : `${SITE_URL}${DEFAULT_CARD}`],
         author: { '@type': 'Organization', name: 'Supertext', url: ORG.url },
         publisher: ORG,
         ...(systems.length && { about: systems.map((s) => ({ '@type': 'SoftwareApplication', name: s.system })) }),

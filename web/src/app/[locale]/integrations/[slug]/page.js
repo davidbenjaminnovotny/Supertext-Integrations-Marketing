@@ -121,6 +121,8 @@ export default async function IntegrationPage({ params }) {
         url: pageUrl,
         applicationCategory: 'BusinessApplication',
         applicationSubCategory: 'Translation plugin',
+        // A plugin runs inside its system: that is its platform for search engines.
+        operatingSystem: item.system,
         inLanguage: langTag(locale),
         ...(item.supportedVersions && { softwareRequirements: item.supportedVersions }),
         ...(release?.version && { softwareVersion: release.version }),
