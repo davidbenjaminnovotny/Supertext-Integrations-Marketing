@@ -57,8 +57,9 @@ export async function generateMetadata({ params }) {
   const title =
     item.seo?.metaTitle ||
     brandTitle(planned ? format(t, roadmap ? 'plannedMetaTitleRoadmap' : 'plannedMetaTitleRequest', system) : format(t, 'integrationTitle', system));
-  // Name the system in the description (summaries often don't), and fill short ones from the description text.
-  const named = (text) => (text && !text.toLowerCase().includes(item.system.toLowerCase()) ? `${item.system}: ${text}` : text);
+  // Lead with what people search for ("Shopify AI translation plugin: …") where the summary doesn't name
+  // the system; fill short ones from the description text.
+  const named = (text) => (text && !text.toLowerCase().includes(item.system.toLowerCase()) ? `${format(t, 'integrationTitle', system)}: ${text}` : text);
   const firstSentence = (md) => plainText(md || '').match(/^.*?[.!?](\s|$)/)?.[0]?.trim();
   const description = item.seo?.metaDescription
     ? metaDescription([item.seo.metaDescription])

@@ -76,6 +76,8 @@ export default async function LocaleLayout({ children, params }) {
                 name: 'Supertext integrations',
                 inLanguage: langTag(locale),
                 publisher: { '@id': ORG['@id'] },
+                // The start page's search opens filled in from ?q= (ListSearch.js).
+                potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/${locale}?q={search_term_string}` }, 'query-input': 'required name=search_term_string' },
                 ...translatedBy(locale),
               },
             ],
